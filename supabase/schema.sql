@@ -166,3 +166,28 @@ create policy "keys create" on keys for insert with check (owner_id = auth.uid()
 
 drop policy if exists "texts read" on texts;
 create policy "texts read" on texts for select using (true);
+
+-- Guides: emails that get the guide role automatically on sign-up ----------
+create table if not exists public.guide_emails (email text primary key);
+alter table public.guide_emails enable row level security; -- no policies: invisible to the app
+-- insert into public.guide_emails (email) values ('guide@example.com');
+
+create or replace function public.handle_new_user() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  insert into profiles (id, display_name, invited_with, role)
+  values (new.id,
+          coalesce(new.raw_user_meta_data->>'display_name', split_part(new.email, '@', 1)),
+          new.raw_user_meta_data->>'key',
+          case when exists (select 1 from guide_emails g where lower(g.email) = lower(new.email)) then 'guide' else 'seeker' end);
+  if new.raw_user_meta_data->>'key' is not null then
+    update keys set redeemed_by = new.id, redeemed_at = now()
+    where code = new.raw_user_meta_data->>'key' and redeemed_by is null;
+  end if;
+  return new;
+end $$;
+
+-- Hardening
+revoke execute on function public.handle_new_user() from public, anon, authenticated;
+revoke execute on function public.open_sanctum() from public, anon, authenticated;
+alter function public.search_texts(text, int) set search_path = public;
