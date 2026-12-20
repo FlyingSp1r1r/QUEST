@@ -1,5 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import { SEED_TEXTS } from "@/content/library";
+import { SUPABASE_URL, SUPABASE_KEY } from "./supabase";
 
 export interface Passage { slug: string; title: string; author: string; tradition: string; snippet: string }
 
@@ -20,7 +21,7 @@ function localSearch(q: string, max: number): Passage[] {
 }
 
 export async function searchPassages(q: string, max = 6): Promise<Passage[]> {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL, key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const url = SUPABASE_URL, key = SUPABASE_KEY;
   if (url && key) {
     const sb = createClient(url, key);
     const { data, error } = await sb.rpc("search_texts", { q, max_results: max });
