@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>The Quest</title>
-<meta name="claude:search" content="Preview of the website for The Quest by Sacred Tierra. A cinematic, scroll-driven 3D scene: a sealed stone door in the dark opens into golden light, then a journey over black water through three stone gates to a figure standing before a ring of light. Night and gold, large serif type, optional sound, then the ten gates, what is included, prices, questions and a form to request a Key. Immersive landing page, WebGL website.">
+<meta name="claude:search" content="Preview of the website for The Quest by Sacred Tierra. A cinematic, scroll-driven 3D scene: a sealed stone door in the dark opens into golden light, then a journey over black water through three stone gates to a figure standing before a ring of light. Night and gold, large serif type, optional sound, then a first reading, the ten gates, an AI concierge, ninety days of integration, prices, questions and a form to request a Key. Immersive landing page, WebGL website.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a0b10">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -130,7 +130,70 @@ section{scroll-margin-top:0}
 .qa summary::after{content:"";position:absolute;right:6px;top:50%;width:11px;height:11px;border:solid var(--gold);border-width:0 1.5px 1.5px 0;transform:translateY(-70%) rotate(45deg);transition:transform .3s}
 .qa [open] summary::after{transform:translateY(-20%) rotate(225deg)}
 .qa p{color:var(--soft);max-width:66ch;padding:0 0 28px}
-#request .pin{position:relative;padding-top:max(120px,18vh)}
+.long{height:300vh}#inward{height:220vh}
+#request .pin{padding-top:max(110px,14vh)}
+#request::after{content:"";display:block;height:60vh}
+.carry{font-size:15px;color:var(--goldsoft);text-shadow:none}
+.copy p.carry{margin:0}
+.band h3{font:400 clamp(28px,2.8vw,40px)/1.1 var(--serif);margin:0}
+.read{display:grid;grid-template-columns:1fr 1fr;gap:32px 72px;align-items:center;margin:40px 0 88px}
+.sliders{display:grid;gap:22px;justify-items:start}
+.sliders label{width:100%;font:400 24px/1.2 var(--serif);color:var(--ivory)}
+input[type=range]{appearance:none;-webkit-appearance:none;background:none;border:0;padding:0!important;height:44px;min-height:44px;cursor:pointer;box-shadow:none!important}
+input[type=range]::-webkit-slider-runnable-track{height:1px;background:#ece6d866}
+input[type=range]::-moz-range-track{height:1px;background:#ece6d866}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:32px;margin-top:-28px;background:var(--gold);border-radius:12px 12px 0 0}
+input[type=range]::-moz-range-thumb{width:24px;height:32px;border:0;background:var(--gold);border-radius:12px 12px 0 0;transform:translateY(-14px)}
+input[type=range]:focus-visible{outline:2px solid var(--goldsoft);outline-offset:2px}
+#said{font:400 24px/1.3 var(--serif);color:var(--goldsoft);min-height:3.9em;max-width:26em}
+#sigil{width:100%;max-width:520px;justify-self:center;display:block}
+.wear{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:32px}
+.wear label{position:relative;display:block;cursor:pointer}
+.wear input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.wear span{display:block;height:100%;border:1px solid var(--line);border-radius:18px;padding:22px;color:var(--soft);font-size:16px;transition:background .4s,color .4s}
+.wear strong{display:block;font:400 28px/1.1 var(--serif);color:var(--ivory);margin-bottom:10px}
+.wear label:hover span{border-color:var(--gold)}
+.wear :checked+span{background:var(--gold);color:var(--night)}.wear :checked+span strong{color:var(--night)}
+.wear :focus-visible+span{outline:2px solid var(--goldsoft);outline-offset:3px}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 48px;margin:52px 0 28px}
+.more p{color:var(--soft)}.more strong{display:block;font:400 28px/1.2 var(--serif);color:var(--goldsoft);margin-bottom:6px}
+#oracle{background:radial-gradient(ellipse 60% 80% at 22% 50%,#c8a45a2e,transparent 70%),#0d0f17}
+#oracle .band{display:grid;grid-template-columns:minmax(0,.8fr) 1.2fr;gap:40px 80px;align-items:center}
+.orb{position:relative;aspect-ratio:1;width:min(100%,400px);justify-self:center;border-radius:50%;background:radial-gradient(circle,#fff3d6 0,#e3c98f 9%,#c8a45a66 26%,#c8a45a14 52%,transparent 68%)}
+.orb i{position:absolute;inset:6%;border-radius:50%;border:1.5px solid #e3c98f;animation:breathe 9s ease-in-out infinite}
+.orb i:nth-child(2){inset:20%;opacity:.6;animation-delay:-3s}.orb i:nth-child(3){inset:33%;opacity:.4;animation-delay:-6s}
+@keyframes breathe{50%{transform:scale(1.05);opacity:.3}}
+.asks{display:grid;margin-top:32px;border-bottom:1px solid var(--line)}
+.asks button{text-align:left;font:400 25px/1.25 var(--serif);padding:15px 0;border-top:1px solid var(--line);transition:color .3s,padding .3s}.asks button:hover{color:var(--goldsoft);padding-left:10px}
+.call{min-height:78vh;display:grid;place-content:center;justify-items:center;gap:40px;text-align:center;padding:80px max(5vw,20px)}
+.call p{font:300 clamp(44px,8vw,124px)/1 var(--serif);letter-spacing:-.02em;text-wrap:balance}
+.phases{display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px}
+.phases article{padding:26px 24px 0 0;border-top:14px solid var(--gold)}
+.phases article:nth-child(2){border-color:#a98b4e}.phases article:nth-child(3){border-color:#7f6a40}.phases article:nth-child(4){border-color:#574a31}
+.phases p{color:var(--soft);margin-top:12px}.phases .when{color:var(--goldsoft);margin-top:4px}
+.phases ul{list-style:none;padding:0;margin:22px 0 0}.phases li{padding:12px 0;border-top:1px solid var(--line);font-size:16px;color:var(--soft)}.phases li b{display:block;font-weight:500;color:var(--ivory)}
+.pause{margin:96px 0;display:grid;gap:26px}
+.steps{display:flex;gap:3px}
+.steps button{flex:var(--m) 1 0;min-height:92px;background:#1a1d27;padding:0 8px;font:400 clamp(17px,1.9vw,25px)/1.1 var(--serif);transition:background .4s,color .4s}
+.steps button:hover{background:#262a37}.steps button[aria-pressed=true]{background:var(--gold);color:var(--night)}
+#step{font:400 clamp(25px,2.4vw,34px)/1.3 var(--serif);max-width:30em;min-height:2.6em}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:52px 80px}.pair p{color:var(--soft);margin-top:14px;max-width:52ch}
+blockquote{margin:16px 0 0;font:italic 400 23px/1.35 var(--serif);color:var(--goldsoft)}
+.pill{position:fixed;z-index:6;right:max(20px,2.4vw);bottom:22px;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px 0 14px;border-radius:99px;background:#12141ce8;border:1px solid #c8a45a80;font-size:15px;transition:opacity .5s,background .3s}
+.pill:hover{background:#262833}.pill i{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,#fff3d6 15%,#c8a45a 45%,transparent 72%)}
+.pill.off{opacity:0;pointer-events:none;visibility:hidden}
+.talk{position:fixed;z-index:7;right:max(16px,2.4vw);bottom:16px;width:min(430px,calc(100vw - 32px));height:min(640px,calc(100vh - 100px));height:min(640px,calc(100dvh - 100px));display:flex;flex-direction:column;background:#12141c;border:1px solid #c8a45a66;border-radius:24px;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.top strong{display:block;font:400 26px/1.1 var(--serif)}.top span{font-size:14px;color:var(--mist)}.top button{min-height:44px;padding:0 8px;color:var(--soft)}
+.log{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px;overscroll-behavior:contain}
+.log p{white-space:pre-wrap;overflow-wrap:anywhere;max-width:92%}.log .me{align-self:flex-end;background:#262a37;border-radius:18px;padding:10px 16px}
+.log .or{font:400 21px/1.4 var(--serif)}
+#say{display:flex;gap:8px;margin:0;max-width:none;padding:12px;border-top:1px solid var(--line)}#say input{flex:1;border:0;background:none}#say .btn{margin:0;padding:0 20px;min-height:46px}
+.vh{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(max-width:860px){.read,#oracle .band{grid-template-columns:1fr}.orb{width:220px}.wear{grid-template-columns:1fr 1fr}.more,.pair{grid-template-columns:1fr;gap:28px}.phases{grid-template-columns:1fr 1fr;gap:44px 0}.read{margin-bottom:64px}#sigil{max-width:340px;grid-row:1}.pause{margin:72px 0}}
+@media(max-width:560px){.wear span{padding:16px}.wear strong{font-size:24px}.phases{grid-template-columns:1fr}.phases article{padding-right:0}
+ .steps{flex-direction:column}.steps button{flex:none;min-height:calc(40px + var(--m)*5px);text-align:left;padding:0 16px;font-size:21px}}
+
 fieldset{border:0;padding:0;margin:0}legend{font-size:15px;color:var(--soft);padding:0;margin-bottom:8px}
 .pick{display:grid;grid-template-columns:1fr 1fr;border:1px solid #ece6d866;border-radius:99px;padding:4px;background:#0a0b1080}
 .pick label{position:relative;display:block}.pick input{position:absolute;inset:0;opacity:0;min-height:0;height:100%;padding:0;cursor:pointer}
@@ -171,10 +234,10 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 
 @media(max-width:760px),(max-aspect-ratio:1/1){
   .copy{max-width:560px}
-  .pin{justify-content:flex-end;padding-bottom:max(6vh,32px)}
+  .pin{justify-content:flex-end;padding-bottom:92px}
   section:not(#threshold)>.pin::before{position:absolute;inset:34% 0 0;background:linear-gradient(transparent,#0a0b10d0 45%,#0a0b10f0);z-index:-1}
   h1{display:flex;justify-content:center;align-items:flex-start;gap:.24em;padding:max(84px,11vh) 0 0;font-size:clamp(44px,13.5vw,96px)}
-  #request .pin::before{inset:-20vh 0 0!important;background:linear-gradient(transparent,#0a0b10e6 26vh)!important}
+  #request .pin::before{inset:0!important;background:linear-gradient(transparent,#0a0b10e6 26vh)!important}
   header{gap:4px 18px;font-size:14px}
   .gates{margin-top:24px;gap:12px}
   .copy p{margin-top:16px}
@@ -190,7 +253,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 <header>
   <a class="mark" href="#threshold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M12 2c3 3.5 3 8.5 0 12-3-3.5-3-8.5 0-12Z"/><path d="M12 14v8M12 18c-2-.3-3.4-1.5-4-3.5M12 18c2-.3 3.4-1.5 4-3.5"/></svg>Sacred Tierra</a>
   <button class="snd" id="snd" aria-pressed="false" aria-label="Sound"><i aria-hidden="true"><b></b><b></b><b></b></i><em>Sound</em></button>
-  <nav><a class="l" href="#gates-map">The ten gates</a><a class="l" href="#receive">What you receive</a><a class="l" href="#price">Price</a><a class="l" href="#questions">Questions</a></nav>
+  <nav><a class="l" href="#gates-map">The ten gates</a><a class="l" href="#receive">What you receive</a><a class="l" href="#return">Integration</a><a class="l" href="#price">Price</a><a class="l" href="#questions">Questions</a></nav>
   <a class="l cta" href="#request">Request a Key</a>
 </header>
 
@@ -198,7 +261,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 <section class="film" id="threshold"><div class="pin">
   <h1><span>Know</span> <span>thyself</span></h1>
   <div class="enter">
-    <p>Carved at the temple of Delphi, where the seekers came in.</p>
+    <p id="greet">Carved at the temple of Delphi, where the seekers came in.</p>
     <button class="btn" id="enter">Enter</button>
     <div class="alt"><button class="quiet" id="silent">Enter in silence</button><a class="quiet" href="#plain">Skip to the details</a></div>
   </div>
@@ -218,7 +281,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 <section class="film" id="mirror"><div class="pin"><div class="copy">
   <h2>The first three gates are a mirror.</h2>
   <p>Before anything changes, you learn to see clearly.</p>
-  <ol class="gates" id="gates">
+  <ol class="gates">
     <li><svg viewBox="0 0 22 30" aria-hidden="true"><path d="M2 29V11a9 9 0 0 1 18 0v18Z"/></svg><div><strong>The Invitation</strong><span>Arrive honestly. Name why you are here.</span></div></li>
     <li><svg viewBox="0 0 22 30" aria-hidden="true"><path d="M2 29V11a9 9 0 0 1 18 0v18Z"/></svg><div><strong>The Inventory</strong><span>Learn what the body knows, without judgement.</span></div></li>
     <li><svg viewBox="0 0 22 30" aria-hidden="true"><path d="M2 29V11a9 9 0 0 1 18 0v18Z"/></svg><div><strong>The Honest Mirror</strong><span>Tell your story once, fully.</span></div></li>
@@ -244,6 +307,31 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   </div>
 </section>
 
+<section class="band" id="reading">
+  <h2>First, we listen to you.</h2>
+  <p class="sub">No one is handed the same path. Before the first gate we gather what your body and your days are already saying. Try it now: where are you today, from empty to full?</p>
+  <div class="read">
+    <div class="sliders">
+      <label for="b0">Body<input type="range" id="b0" min="1" max="10" value="5"></label>
+      <label for="b1">Emotions<input type="range" id="b1" min="1" max="10" value="5"></label>
+      <label for="b2">Mind<input type="range" id="b2" min="1" max="10" value="5"></label>
+      <label for="b3">Spirit<input type="range" id="b3" min="1" max="10" value="5"></label>
+      <p id="said" aria-live="polite">Move the four lines. The shape is yours alone.</p>
+      <a class="btn" href="#request" id="bring">Bring this with my request</a>
+    </div>
+    <svg id="sigil" viewBox="-200 -200 400 400" role="img" aria-label="A shape drawn from your four answers"></svg>
+  </div>
+  <h3>Then your days speak for themselves.</h3>
+  <p class="sub">Choose what you already wear. You decide what is shared, and you can stop sharing at any time.</p>
+  <div class="wear" id="wear"></div>
+  <div class="more">
+    <p><strong>Your blood</strong>A full panel, read with you by a physician before you begin and again at gate eight.</p>
+    <p><strong>Your story</strong>Guided questions in the app, answered in your own time, before you say it aloud to a therapist.</p>
+    <p><strong>Your habits</strong>Food, movement, screens, alcohol. An honest list, seen only by you and your team.</p>
+  </div>
+  <p class="note">Preview: the device connections are planned for the app and not built yet.</p>
+</section>
+
 <section class="band" id="gates-map">
   <h2>Ten gates, crossed one at a time.</h2>
   <p class="sub">First lighter, then stronger, then open. Choose a gate to look inside.</p>
@@ -258,10 +346,22 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
     <div><dt>A therapist</dt><dd>Private sessions to tell your story once, fully, then to close what the clearing has opened.</dd></div>
     <div><dt>Two Lead Guides</dt><dd>Your first conversation, your breathwork, your silent retreat, and a voice that answers between the gates.</dd></div>
     <div><dt>A body programme</dt><dd>Twenty-one days of clean eating, thirty without alcohol, then breath, cold and strength, each at the right moment.</dd></div>
-    <div><dt>The Quest app</dt><dd>Your daily practice, a private journal, a library of rare texts, and an Oracle that answers only from that library.</dd></div>
-    <div><dt>Ninety days of return</dt><dd>A daily pause and four conversations, so that what you found holds in ordinary life.</dd></div>
+    <div><dt>The Quest app</dt><dd>Your daily practice, your readings, a private journal, a library of rare texts, and the Oracle at any hour.</dd></div>
+    <div><dt>Ninety days of return</dt><dd>A daily practice, four conversations, two Circles and a sealed letter, so that what you found holds in ordinary life.</dd></div>
   </dl>
 </section>
+
+<section id="oracle"><div class="band">
+  <div class="orb" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div>
+    <h2>At three in the morning, the Oracle is awake.</h2>
+    <p class="sub">It is your concierge for the whole path, day and night. Ask it what to eat today, why a gate matters, what to do with a restless night, or who to call.</p>
+    <p class="sub">The Oracle is an artificial intelligence. It is not a doctor, and it knows when to send you to a person.</p>
+    <div class="asks" id="asks"></div>
+  </div>
+</div></section>
+
+<section class="call"><p>You have looked everywhere else.</p><a class="btn" href="#request">Request a Key</a></section>
 
 <section class="band" id="people">
   <h2>You cannot rush a gate. A person opens it.</h2>
@@ -270,12 +370,30 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 </section>
 
 <section class="band" id="return">
-  <h2>Then ninety days, so that it lasts.</h2>
-  <div class="days" role="list">
-    <div role="listitem" style="--d:3"><b></b><strong>Landing</strong><span>Days 0 to 3. Rest, and very little talking. First conversation within 48 hours.</span></div>
-    <div role="listitem" style="--d:18"><b></b><strong>Listening</strong><span>Days 4 to 21. Twenty quiet minutes a day. A conversation after one week.</span></div>
-    <div role="listitem" style="--d:35"><b></b><strong>Cultivating</strong><span>Weeks 4 to 8. One insight becomes one habit. A conversation after one month.</span></div>
-    <div role="listitem" style="--d:34"><b></b><strong>Embodying</strong><span>Months 2 to 3. It is no longer a practice, it is how you live. A last conversation at three months.</span></div>
+  <h2>Then you bring it home.</h2>
+  <p class="sub">What you see matters less than what you do with it. The next ninety days are the heart of the work, and no one goes back to daily life alone.</p>
+  <div class="phases">
+    <article><h3>Landing</h3><p class="when">Days 0 to 3</p><p>Come back gently. Rest, warm food, early nights, no big decisions.</p>
+      <ul><li><b>Day 1</b>The Return. Three words that hold the journey.</li><li><b>48 hours</b>First conversation with your Guide.</li></ul></article>
+    <article><h3>Listening</h3><p class="when">Days 4 to 21</p><p>Receive what stayed with you, without hurrying to understand it.</p>
+      <ul><li><b>Week 1</b>Second conversation.</li><li><b>Week 2</b>First Circle: what is still alive in me?</li></ul></article>
+    <article><h3>Cultivating</h3><p class="when">Weeks 4 to 8</p><p>Choose the changes that matter, and practise them on purpose.</p>
+      <ul><li><b>Month 1</b>Third conversation.</li><li><b>Day 40</b>A sealed letter to the person you will be on day 90.</li></ul></article>
+    <article><h3>Embodying</h3><p class="when">Months 2 to 3</p><p>What you saw becomes how you live, work and love.</p>
+      <ul><li><b>Month 2</b>Second Circle: what is becoming real?</li><li><b>Day 90</b>You open the letter. The cycle is closed.</li></ul></article>
+  </div>
+
+  <div class="pause">
+    <div><h3>The Daily Pause</h3><p class="sub">Twenty minutes, alone, every day. Choose a step.</p></div>
+    <div class="steps" id="steps" role="group" aria-label="The six steps of the Daily Pause"></div>
+    <p id="step" aria-live="polite"></p>
+  </div>
+
+  <div class="pair">
+    <div><h3>Every shift is noticed</h3><p>Each evening you give eight parts of your life a number and one line. Sleep. Emotions. Energy. Reactions. Cravings. Relationships. Creativity. Presence. Your Guide reads the pattern with you, beside what your ring or watch has seen.</p></div>
+    <div><h3>Every insight becomes a seed</h3><p>One small act, under five minutes, tended for twenty-one days.</p><blockquote>I have been living too fast to feel my life. So every morning I drink my first tea in silence, looking outside.</blockquote></div>
+    <div><h3>The people around you</h3><p>How to speak about it with a partner, with children, at work. When to say little, and which conversations cannot wait.</p></div>
+    <div><h3>If it gets hard</h3><p>You know what is normal, what needs a call, and who to ring first. When you need more than a Guide, we help you reach the right professional.</p></div>
   </div>
 </section>
 
@@ -308,8 +426,30 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 </section>
 </div>
 
-<section id="request"><div class="pin"><div class="copy">
-  <h2>Knock.</h2>
+<section class="film long" id="inward"><div class="pin"><div class="copy">
+  <h2>The only way out is in.</h2>
+</div></div></section>
+
+<section class="film long" id="unburdening"><div class="pin"><div class="copy">
+  <h2>What you carry, you can set down.</h2>
+  <ol class="gates">
+    <li><svg viewBox="0 0 22 30" aria-hidden="true"><path d="M2 29V11a9 9 0 0 1 18 0v18Z"/></svg><div><strong>The Great Cleanse</strong><span>Clear the body so the rest can move.</span></div></li>
+    <li><svg viewBox="0 0 22 30" aria-hidden="true"><path d="M2 29V11a9 9 0 0 1 18 0v18Z"/></svg><div><strong>Setting Down</strong><span>Release what is not yours to hold.</span></div></li>
+    <li><svg viewBox="0 0 22 30" aria-hidden="true"><path d="M2 29V11a9 9 0 0 1 18 0v18Z"/></svg><div><strong>The Forgiving</strong><span>Make peace with the past so it stops steering.</span></div></li>
+  </ol>
+</div></div></section>
+
+<section class="film long" id="vessel"><div class="pin"><div class="copy">
+  <h2>What is left can hold the light.</h2>
+  <ol class="gates">
+    <li><svg viewBox="0 0 22 30" aria-hidden="true"><path d="M2 29V11a9 9 0 0 1 18 0v18Z"/></svg><div><strong>The Breath</strong><span>Stay present when intensity rises.</span></div></li>
+    <li><svg viewBox="0 0 22 30" aria-hidden="true"><path d="M2 29V11a9 9 0 0 1 18 0v18Z"/></svg><div><strong>The Strength</strong><span>Hold more without breaking.</span></div></li>
+    <li><svg viewBox="0 0 22 30" aria-hidden="true"><path d="M2 29V11a9 9 0 0 1 18 0v18Z"/></svg><div><strong>The Vow</strong><span>Say what you are ready to receive.</span></div></li>
+  </ol>
+</div></div></section>
+
+<section class="film" id="request"><div class="pin"><div class="copy">
+  <h2>It is time to go inward.</h2>
   <p>Tell us who you are and what brings you. A Lead Guide reads every request.</p>
   <form id="ask">
     <fieldset><legend>I would like to</legend><div class="pick">
@@ -320,12 +460,20 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
     <label for="from">How did you hear about us?<select id="from" name="from"><option value="friend">A friend told me</option><option value="curious">I found you myself</option><option value="met">I have met a Lead Guide</option></select></label>
     <label for="friend" id="friend-row">Who sent you?<input id="friend" name="friend" autocomplete="off"></label>
     <label for="seek">Why now?<textarea id="seek" name="why" rows="2" required></textarea></label>
+    <p class="carry" id="carry" hidden></p>
     <button class="btn" id="send">Request a Key</button>
     <p class="note">Preview: this form does not send anything yet.</p>
   </form>
   <p id="done" role="status" tabindex="-1" hidden></p>
 </div></div></section>
 </main>
+
+<button class="pill" id="ask-pill" aria-expanded="false" aria-controls="talk"><i aria-hidden="true"></i>Ask the Oracle</button>
+<aside class="talk" id="talk" role="dialog" aria-label="The Oracle" hidden>
+  <div class="top"><p><strong>The Oracle</strong><span>An AI guide, awake at any hour</span></p><button id="shut" aria-label="Close">Close</button></div>
+  <div class="log" id="log" role="log"></div>
+  <form id="say"><label for="q" class="vh">Your question</label><input id="q" name="question" placeholder="Ask anything about the Quest" autocomplete="off" maxlength="600"><button class="btn">Ask</button></form>
+</aside>
 
 <footer><p>Sacred Tierra. Confidential by design. The Quest is a preparation programme and does not replace medical care.</p><a href="https://quest-one-eta.vercel.app/login">I have a Key</a></footer>
 
@@ -346,7 +494,8 @@ function readScroll(){
 }
 function layoutPins(){pins.forEach(n=>{n.style.top=Math.min(0,innerHeight-n.offsetHeight)+'px'})}
 function fadeCopy(){
-  $('header').classList.toggle('solid',$('#plain').getBoundingClientRect().top<90);
+  const pl=$('#plain').getBoundingClientRect();$('header').classList.toggle('solid',pl.top<90&&pl.bottom>70||$('#request').getBoundingClientRect().top<-30);
+  $('#ask-pill').classList.toggle('off',p<.9||innerWidth<=760&&p>7.9||!$('#talk').hidden);
   const vh=innerHeight;
   pins.forEach((n,i)=>{if(!i)return;const r=n.getBoundingClientRect(),off=r.top>0?r.top/vh:Math.max(0,(vh-r.bottom)/vh);
     n.style.opacity=clamp(1.12-off*2.4);n.style.visibility=off>.6&&!n.contains(document.activeElement)?'hidden':''});
@@ -421,6 +570,90 @@ $('#arcade').addEventListener('click',e=>{const b=e.target.closest('button');if(
 look(0);
 $('#who-opens').innerHTML=[[LG,'Lead Guides'],[PH,'Physician'],[TH,'Therapist'],[CO,'The Council']].map(([k,n])=>`<div><strong>${n}</strong><p>${TEN.map((g,i)=>`<i class="${g[3]===k?'y':''}">${i+1}</i>`).join('')}</p></div>`).join('');
 
+/* ---------- first reading: four answers, one shape. It stays in this browser. ---------- */
+const BODY=['body','emotions','mind','spirit'],rng=[0,1,2,3].map(i=>$('#b'+i));
+const SAY=['Your body is asking to be heard first. That is where the path begins, at gates two and four.',
+ 'Something you feel is asking for room. Gates three, five and six are made for it.',
+ 'Your mind has been working alone. Gates four and seven teach it to rest.',
+ 'The question behind the questions is awake. Gate one begins there, and gate nine returns to it.'];
+let moved=false;
+function sigil(){
+  const v=rng.map(e=>+e.value),A=Math.PI/2;let out='';
+  for(let k=0;k<13;k++){
+    const f=.16+.84*k/12;let d='';
+    for(let i=0;i<=120;i++){
+      const a=i/120*Math.PI*2,q=a/A,j=Math.floor(q)%4,t=q-Math.floor(q),e=(1-Math.cos(t*Math.PI))/2,r=lerp(v[j],v[(j+1)%4],e);
+      const R=(34+r*14.5)*f*(1+.11*Math.cos(a*8)*f),b=a-A+k*.035*(v[0]-v[2])/4;
+      d+=(i?'L':'M')+(Math.cos(b)*R).toFixed(1)+' '+(Math.sin(b)*R).toFixed(1);
+    }
+    out+=`<path d="${d}Z" fill="${k===12?'#c8a45a12':'none'}" stroke="#e3c98f" stroke-opacity="${(.22+.6*f*f).toFixed(2)}" stroke-width="${k===12?2:1}"/>`;
+  }
+  $('#sigil').innerHTML=out+'<circle r="7" fill="#fff3d6"/>';
+  if(moved){const lo=Math.min(...v),i=v.indexOf(lo);$('#said').textContent=lo===Math.max(...v)?'You are even on all sides. The first gate will ask what that evenness costs, or gives.':SAY[i]}
+}
+rng.forEach(e=>e.addEventListener('input',()=>{moved=true;sigil();carry()}));sigil();
+const WEAR=[['Oura Ring','Sleep, recovery, and how your nervous system settles at night.'],['WHOOP','Strain, recovery, and the days you push too far.'],['Apple Watch','Heart, movement and sleep, through Apple Health.'],['Something else','Tell us in your request, and we will see what it can say.']];
+$('#wear').innerHTML=WEAR.map((w,i)=>`<label><input type="checkbox" id="w${i}" value="${w[0]}"><span><strong>${w[0]}</strong>${w[1]}</span></label>`).join('');
+function carry(){
+  const on=[...document.querySelectorAll('#wear :checked')].map(e=>e.value),b=[];
+  if(moved)b.push('your first reading ('+rng.map((e,i)=>BODY[i]+' '+e.value).join(', ')+')');if(on.length)b.push('what you wear ('+on.join(', ')+')');
+  $('#carry').hidden=!b.length;$('#carry').textContent='You are bringing '+b.join(' and ')+'.';
+}
+$('#wear').addEventListener('change',carry);
+
+/* ---------- the Daily Pause ---------- */
+const PAUSE=[['Stop',1,'Same place, same hour, phone away. Say inwardly: I am here.'],['Listen',3,'Move through the body from feet to head. What is it telling me today?'],['Observe',3,'Look back on the last day like a kind witness. What did I do differently?'],['Journal',5,'Write without editing. What wants to be said?'],['Meditate',6,'Return to the breath, or to one image that stayed. Let it speak, or let it be silent.'],['Cultivate',2,'Choose today’s small act, and name three things you are grateful for.']];
+$('#steps').innerHTML=PAUSE.map((s,i)=>`<button type="button" id="s${i}" style="--m:${s[1]+1}">${s[0]}</button>`).join('');
+const step=i=>{[...$('#steps').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));const m=PAUSE[i][1];$('#step').textContent=`${WORDS[m-1][0].toUpperCase()+WORDS[m-1].slice(1)} minute${m>1?'s':''}. ${PAUSE[i][2]}`};
+$('#steps').addEventListener('click',e=>{const b=e.target.closest('button');if(b)step([...b.parentNode.children].indexOf(b))});step(0);
+
+/* ---------- the Oracle: live where Claude is available, otherwise written answers ---------- */
+const HELP='If you may be in danger or are thinking of harming yourself, please call emergency services now. In the UAE that is 999, or 998 for an ambulance. Stay with someone you trust. I am an AI and I cannot keep you safe, but a person can.';
+const KNOW=[
+ [/price|cost|much|pay|aed/i,'What does it cost?','The full Quest is AED 110,000, over about nine months. It starts with a free thirty-minute conversation, and payment only comes after that.'],
+ [/start|begin|first|how do i/i,'How do I begin?','With a conversation. Request a Key at the end of this page, say what brings you, and a Lead Guide will read it. At the first gate you write your why, and spend seven quiet mornings before your phone wakes up.'],
+ [/sleep|night|awake|tired|rest/i,'I sleep badly. Can this help me?','I cannot promise a result, and lasting sleep trouble belongs with a physician. On the Quest, sleep is one of the first things we look at, with two weeks of data from a ring or watch at gate two. Tonight, try ten slow breaths, in for four and out for six.'],
+ [/alcohol|drink|wine|party/i,'Do I have to stop drinking?','For thirty days, at gate four. Not as punishment, as an experiment in clarity. If you drink heavily every day, do not stop suddenly. Speak with a physician first.'],
+ [/tenth|sealed|behind|ten\b/i,'What is behind the tenth gate?','That is for the Council to tell you, not me. They explain everything at gate nine, and nothing goes further without a last medical screening and your informed consent.'],
+ [/data|oura|whoop|apple|garmin|privacy|private/i,'What happens to my data?','You choose what you share, and only the people who walk with you see it. You can stop sharing at any time.']];
+const ASKS=[1,2,3,4];
+$('#asks').innerHTML=ASKS.map(i=>`<button type="button" data-q="${i}">${KNOW[i][1]}</button>`).join('');
+let sample=null,busy=false;const past=[];
+(async()=>{try{sample=window.claude&&claude.use?await claude.use('sample'):null}catch(e){}})();
+const brief=()=>`You are the Oracle, the AI concierge on the public website of The Quest by Sacred Tierra. Speak calmly, warmly, plainly and briefly: under 90 words, no lists, no headings, no emojis, no exclamation marks. Answer in the visitor's language.
+Use only the facts below about the Quest. If something is not there, say you do not know and suggest the free thirty-minute conversation with a Lead Guide, requested at the end of the page.
+You are an AI, and say so if asked. You are not a doctor or a therapist: no diagnosis, no medication or dosage advice, no promise of results. For health worries, point to a physician. If someone may be in danger or mentions self-harm, tell them to call emergency services now (UAE: 999, ambulance 998) and to be with someone they trust.
+Never say or guess what is behind the tenth gate, and do not discuss ceremonies or substances used in them: the Council explains it at gate nine, before a last medical screening and informed consent. Never mention discounts or codes. You cannot book, send or change anything from this page.
+FACTS
+A guided preparation programme of about nine months, ten gates, with physicians, therapists and two Lead Guides. It does not replace medical care.
+${TEN.map((g,i)=>`Gate ${i+1}, ${g[1]} (${g[0]}): ${g[2]} ${g[4].map(t=>t.join(': ')).join(' ')} Opened by ${g[3]}.`).join('\n')}
+Ninety days of integration: Landing (days 0-3), Listening (days 4-21), Cultivating (weeks 4-8), Embodying (months 2-3). Conversations at 48 hours, one week, one month, three months. Circles at two weeks and two months. A twenty-minute Daily Pause: stop, listen, observe, journal, meditate, cultivate.
+Prices: the Quest AED 110,000 (about USD 30,000). Proposed, not final: the Mirror AED 18,500 for six weeks, the Private Quest from AED 240,000, the Circle AED 18,000 a year for those who completed the Quest. Payment only after the free conversation.
+Data: visitors may bring Oura, WHOOP or Apple Health data. They choose what is shared and can stop at any time.`;
+const line=(c,t)=>{const e=document.createElement('p');e.className=c;e.textContent=t;$('#log').append(e);$('#log').scrollTop=1e6;return e};
+const written=q=>{const h=KNOW.find(k=>k[1]===q)||KNOW.find(k=>k[0].test(q));return h?h[2]:'I do not have a written answer for that here. A Lead Guide will, in a free thirty-minute conversation. You can request one at the end of this page.'};
+function talk(open){$('#talk').hidden=!open;$('#ask-pill').setAttribute('aria-expanded',open);$('#ask-pill').classList.toggle('off',open);if(open){if(!$('#log').children.length)line('or','I am here, at any hour. What would you like to know?');$('#q').focus({preventScroll:true})}else $('#ask-pill').focus({preventScroll:true})}
+async function ask(q){
+  q=q.trim();if(!q||busy)return;line('me',q);past.push({role:'user',content:q});
+  if(/suicid|kill myself|end my life|hurt myself|harm myself|want to die|me tuer|en finir/i.test(q)){past.push({role:'assistant',content:HELP});return line('or',HELP)}
+  let out=line('or','…'),text='';busy=true;
+  try{
+    if(!sample)throw 0;
+    const h=past.slice(-8);while(h[0].role!=='user')h.shift();
+    const msgs=[{role:'user',content:brief()+'\n\nThe visitor says: '+h[0].content},...h.slice(1)];
+    const a=await sample(msgs,{cache:false,onText:({text:t})=>{out.textContent=t;$('#log').scrollTop=1e6}});text=a.text.trim();if(!text)throw 0;
+  }catch(e){if(e&&e.code==='not_granted')sample=null;text=written(q)}
+  out.textContent=text;past.push({role:'assistant',content:text});busy=false;$('#log').scrollTop=1e6;
+}
+$('#ask-pill').addEventListener('click',()=>talk(true));$('#shut').addEventListener('click',()=>talk(false));
+$('#talk').addEventListener('keydown',e=>{if(e.key==='Escape')talk(false)});
+$('#say').addEventListener('submit',e=>{e.preventDefault();if(busy)return;const q=$('#q').value;$('#q').value='';ask(q)});
+$('#asks').addEventListener('click',e=>{const b=e.target.closest('button');if(b){talk(true);ask(KNOW[b.dataset.q][1])}});
+
+/* ---------- a personal Key: a link ending in #key-laila greets that person at the door ---------- */
+const own=/^#key-([a-z]+(?:-[a-z]+)*)$/i.exec(location.hash);
+if(own){const n=own[1].split('-').map(w=>w[0].toUpperCase()+w.slice(1).toLowerCase()).join(' ');$('#greet').textContent=`${n}, someone has left this door open for you.`;$('#who').value=n}
+
 /* ---------- request form (preview only) ---------- */
 const friendRow=()=>{$('#friend-row').hidden=$('#from').value!=='friend'};
 $('#from').addEventListener('change',friendRow);
@@ -432,7 +665,7 @@ $('#ask').addEventListener('submit',e=>{e.preventDefault();const n=$('#who').val
 let glowBoost=0;
 
 /* ================= the world ================= */
-const GATES=[-60,-73,-86], RING=new Float32Array([0,4.7,-112]);
+const GATES=[-60,-73,-86,-136,-150,-164,-182,-194,-206], RING=new Float32Array([0,4.7,-112]), URN=[0,3.4,-226], SEAL=[0,5.4,-266];
 const KEYS=[ // p, camera xyz, look xyz
  [0,   0,2.7,14,   0,4.9,-14],
  [.4,  0,2.7,5,    0,5,-14],
@@ -442,7 +675,16 @@ const KEYS=[ // p, camera xyz, look xyz
  [2.95,0,3.1,-47,  0,4.8,-112],
  [3.9, .9,2.9,-93, 0,4.5,-112],
  [4.2, 2.2,2.9,-96.5,0,4.3,-112],
- [5,   3,3,-98,    0,4.2,-112]];
+ [5,   3,3,-98,    0,4.2,-112],
+ [5.45,.4,4.9,-105, 0,4.7,-116],
+ [5.7, 0,4.9,-113, 0,4.4,-150],
+ [6,   0,3.6,-122, 0,4.4,-170],
+ [6.9, 0,3,-168,   0,4,-226],
+ [7.55,0,2.9,-207, 0,3.5,-226],
+ [7.85,-3.4,3.2,-215, 0,3.6,-228],
+ [8,   -4.4,3.3,-226, 0,4.8,-264],
+ [8.35,-1,3,-236,  0,5,-264],
+ [9,   0,2.8,-240, 0,5.2,-264]];
 function path(q){
   let i=0;while(i<KEYS.length-2&&q>KEYS[i+1][0])i++;
   const a=KEYS[Math.max(i-1,0)],b=KEYS[i],c=KEYS[i+1],d=KEYS[Math.min(i+2,KEYS.length-1)],h=c[0]-b[0],t=clamp((q-b[0])/h),o=[];
@@ -527,16 +769,25 @@ function world(){
   }
   gate(-16,90,60,3.3,6.6,4);
   gate(GATES[0],15,25,3.6,7.2,3);gate(GATES[1],13,21,3.3,6.6,3);gate(GATES[2],11,18,3.1,6.2,3);
+  gate(GATES[3],15,24,3.5,7,3);gate(GATES[4],13,21,3.4,6.8,3);gate(GATES[5],12,19,3.3,6.6,3);
+  gate(GATES[6],14,23,3.4,6.8,3);gate(GATES[7],12,20,3.2,6.4,3);gate(GATES[8],11,18,3.1,6.2,3);
+  gate(-266,90,60,3.3,6.6,4);
   // cornices
-  [[GATES[0],15,25],[GATES[1],13,21],[GATES[2],11,18]].forEach(([z,w,h])=>{const m=new T.Mesh(new T.BoxGeometry(w*2+1.4,1,4.4),mStone);m.position.set(0,h+.5,z+1.4);W.add(m)});
+  [[GATES[0],15,25],[GATES[1],13,21],[GATES[2],11,18],[GATES[3],15,24],[GATES[4],13,21],[GATES[5],12,19],[GATES[6],14,23],[GATES[7],12,20],[GATES[8],11,18]].forEach(([z,w,h])=>{const m=new T.Mesh(new T.BoxGeometry(w*2+1.4,1,4.4),mStone);m.position.set(0,h+.5,z+1.4);W.add(m)});
   // monoliths out on the water
   let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
-  for(let i=0;i<26;i++){const s=i%2?1:-1,h=5+rnd()*17,m=new T.Mesh(new T.BoxGeometry(1.6+rnd()*2.4,h,1.6+rnd()*2),mStone);m.position.set(s*(19+rnd()*46),h/2-.2,-30-rnd()*120);m.rotation.set((rnd()-.5)*.05,rnd()*1.2,(rnd()-.5)*.07);W.add(m)}
+  for(let i=0;i<44;i++){const s=i%2?1:-1,h=5+rnd()*17,m=new T.Mesh(new T.BoxGeometry(1.6+rnd()*2.4,h,1.6+rnd()*2),mStone);m.position.set(s*(19+rnd()*46),h/2-.2,-30-(i/44)*215-rnd()*14);m.rotation.set((rnd()-.5)*.05,rnd()*1.2,(rnd()-.5)*.07);W.add(m)}
+
+  // what is set down: stones that fall slowly into the water
+  const falls=[];for(let i=0;i<30;i++){const s=i%2?1:-1,g=new T.IcosahedronGeometry(.35+rnd()**2*1.5,1),a=g.attributes.position;
+    const flat=.6+rnd()*.9;for(let k=0;k<a.count;k++){const x=a.getX(k),y=a.getY(k),z=a.getZ(k),n=1+.35*Math.sin(x*5.1+y*3.7+z*4.3+i);a.setXYZ(k,x*n,y*n*flat,z*n)}g.computeVertexNormals();
+    const m=new T.Mesh(g,mStone);m.userData={y:3+rnd()*15,v:.25+rnd()*.5,r:rnd()*6};m.position.set(s*(3.6+rnd()*9),0,-119-(i/30)*54);W.add(m);falls.push(m)}
 
   /* door leaves */
-  const leaves=[-1,1].map(s=>{const w=3.36,h=6.6,g=new T.Shape();g.moveTo(.022*s,0);g.lineTo(.022*s,h+w);g.absarc(0,h,w,Math.PI/2,s>0?0:Math.PI,s>0);g.lineTo(w*s,0);g.closePath();
+  const pair=dz=>[-1,1].map(s=>{const w=3.36,h=6.6,g=new T.Shape();g.moveTo(.022*s,0);g.lineTo(.022*s,h+w);g.absarc(0,h,w,Math.PI/2,s>0?0:Math.PI,s>0);g.lineTo(w*s,0);g.closePath();
     const geo=new T.ExtrudeGeometry(g,{depth:.35,bevelEnabled:false,curveSegments:40});geo.translate(-w*s,0,0);
-    const m=new T.Mesh(geo,mDoor);m.position.set(w*s,0,-15.9);m.userData.s=s;W.add(m);return m});
+    const m=new T.Mesh(geo,mDoor);m.position.set(w*s,0,dz);m.userData.s=s;W.add(m);return m});
+  const leaves=pair(-15.9);pair(-265.9);
 
   /* sheets of light */
   const sheet=(w,h,frag)=>{const u={...U,uI:{value:0}};const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.ShaderMaterial({uniforms:u,transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,
@@ -554,6 +805,9 @@ function world(){
   halo.position.set(RING[0],RING[1],RING[2]-.2);
   const ringM=new T.Mesh(new T.TorusGeometry(RAD,.07,12,160),new T.ShaderMaterial({uniforms:U,vertexShader:`void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`uniform float uGI;void main(){gl_FragColor=vec4(vec3(1.,.66,.28)*(2.2+uGI),1.);}`}));
   ringM.position.fromArray(RING);W.add(ringM);
+
+  const seam=sheet(9,11.5,`void main(){float k=exp(-abs(u.x)*3.)*1.4;gl_FragColor=vec4(vec3(1.,.62,.26)*k*uI,1.);}`);seam.position.set(0,5,-267.4);
+  const core=sheet(13,13,`void main(){float d=length(u);float k=exp(-d*d*9.)*1.1+exp(-d*3.2)*.16*smoothstep(1.,.5,d);gl_FragColor=vec4(mix(vec3(1.,.5,.15),vec3(1.,.8,.5),exp(-d*4.))*k*(.8+.4*fbm(vec3(u*3.,uT*.2)))*uI,1.);}`);core.position.set(URN[0],URN[1]+2.1,URN[2]-.4);
 
   /* the inscription, cut above the door */
   const tc=document.createElement('canvas');tc.width=2048;tc.height=256;const tex=new T.CanvasTexture(tc);tex.anisotropy=8;
@@ -580,7 +834,18 @@ function world(){
      fragmentShader:AIR+`varying vec3 n,w;void main(){vec3 V=normalize(cameraPosition-w),N=normalize(n);float f=pow(1.-abs(dot(N,V)),3.);gl_FragColor=vec4(vec3(.0025,.003,.005)+GOLD*f*.16*uGI,1.);}`}));
    m.position.set(0,.02,FZ);W.add(m)}
 
-  const N=small?34000:80000,pa=new Float32Array(N*3),pb=new Float32Array(N*3),se=new Float32Array(N*4);
+  // the vessel
+  const UP=[[0,.62],[.03,.60],[.07,.36],[.13,.30],[.20,.46],[.36,1.28],[.54,1.86],[.68,1.98],[.80,1.74],[.88,1.36],[.92,1.26],[.96,1.34],[1,1.52]],UH=4.3,UY=1.1;
+  const urn=t=>{let i=0;while(i<UP.length-2&&t>UP[i+1][0])i++;return lerp(UP[i][1],UP[i+1][1],sm(UP[i][0],UP[i+1][0],t))};
+  const urnU={uGI:U.uGI,uT:U.uT,uK:{value:0}};
+  const urnM=new T.Mesh(new T.LatheGeometry(Array.from({length:70},(_,i)=>new T.Vector2(urn(i/69)*.975,i/69*UH)),72),new T.ShaderMaterial({uniforms:urnU,side:T.DoubleSide,
+    vertexShader:`varying vec3 n,w,o;void main(){o=position;vec4 q=modelMatrix*vec4(position,1.);w=q.xyz;n=mat3(modelMatrix)*normal;gl_Position=projectionMatrix*viewMatrix*q;}`,
+    fragmentShader:NOISE+`uniform float uGI,uK;varying vec3 n,w,o;void main(){float c=fbm(o*2.2);if(c>uK*1.15)discard;vec3 V=normalize(cameraPosition-w);float f=pow(1.-abs(dot(normalize(n),V)),2.6);
+      float line=smoothstep(.03,0.,abs(fract(o.y*1.6)-.5))*.10;float edge=smoothstep(.06,0.,uK*1.15-c)*step(uK,.99);
+      gl_FragColor=vec4(vec3(.006,.0055,.006)+vec3(1.,.6,.22)*(f*.42+line+edge*1.5),1.);}`}));
+  urnM.position.set(URN[0],UY,URN[2]);W.add(urnM);
+
+  const N=small?34000:80000,pc=new Float32Array(N*3),pd=new Float32Array(N*3),pa=new Float32Array(N*3),pb=new Float32Array(N*3),se=new Float32Array(N*4);
   for(let i=0;i<N;i++){
     const u=i/N,R=Math.random;let q,b=1;
     if(u<.24){const a=R()*6.2832,s=skin(R()**.8,a);q=[s[0],s[1]+.02,s[2]+FZ];b=.55}
@@ -589,19 +854,27 @@ function world(){
     else{const a=R()*6.2832,r=3+R()**.6*26;q=[Math.cos(a)*r,.05+R()**2.2*13,RING[2]+10+Math.sin(a)*r*1.6];b=.5}
     pb.set(q,i*3);
     const a=R()*6.2832,r=2.5+R()**.7*24;pa.set([Math.cos(a)*r,.1+R()**1.7*17,-20-R()*98],i*3);
+    {const a=R()*6.2832,r=2.2+R()**1.5*15;pc.set([Math.cos(a)*r,Math.abs(3.6+Math.sin(a)*r*.8),-117-R()*96],i*3)}
+    {const a=R()*6.2832;let v;
+      if(u<.52){const t=R(),q=urn(t);v=[Math.cos(a)*q,UY+t*UH,Math.sin(a)*q+URN[2]]}
+      else if(u<.72){const h=R()**1.7,q=(.15+h*2.6)*Math.sqrt(R());v=[Math.cos(a+h*5)*q,UY+UH+h*13,Math.sin(a+h*5)*q+URN[2]]}
+      else if(u<.86){const q=3.2+(R()+R()-1)*.35;v=[Math.cos(a)*q,.08+R()*.05,Math.sin(a)*q+URN[2]]}
+      else{const q=4+R()*24;v=[Math.cos(a)*q,.1+R()**2*13,URN[2]-8+Math.sin(a)*q]}pd.set(v,i*3)}
     se.set([R(),R(),R(),b],i*4);
   }
-  const pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute(pb,3));pg.setAttribute('pa',new T.BufferAttribute(pa,3));pg.setAttribute('se',new T.BufferAttribute(se,4));
-  const pu={...U,uM:{value:0},uA:{value:0}};
+  const pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute(pb,3));pg.setAttribute('pa',new T.BufferAttribute(pa,3));pg.setAttribute('pc',new T.BufferAttribute(pc,3));pg.setAttribute('pd',new T.BufferAttribute(pd,3));pg.setAttribute('se',new T.BufferAttribute(se,4));
+  const pu={...U,uM:{value:0},uA:{value:0},uM2:{value:0},uM3:{value:0}};
   const pts=new T.Points(pg,new T.ShaderMaterial({uniforms:pu,transparent:true,depthWrite:false,blending:T.AdditiveBlending,
-    vertexShader:`attribute vec3 pa;attribute vec4 se;uniform float uM,uT,uPx,uA;varying float a;varying vec3 c;
-    void main(){float m=smoothstep(0.,1.,clamp(uM*1.8-se.x*.8,0.,1.));vec3 q=mix(pa,position,m);
-      float th=(1.-m)*m*4.;q.xz+=vec2(sin(uT*.2+se.y*40.+q.y*.4),cos(uT*.17+se.z*40.+q.y*.3))*(.45*(1.-m)+th*1.6+.018);
+    vertexShader:`attribute vec3 pa,pc,pd;attribute vec4 se;uniform float uM,uM2,uM3,uT,uPx,uA;varying float a;varying vec3 c;
+    void main(){float m1=smoothstep(0.,1.,clamp(uM*1.8-se.x*.8,0.,1.)),m2=smoothstep(0.,1.,clamp(uM2*1.6-se.y*.6,0.,1.)),m3=smoothstep(0.,1.,clamp(uM3*1.8-se.x*.8,0.,1.));
+      vec3 pw=pc;float an=uT*.05+uM3*1.5;pw.xy=vec2(cos(an)*pc.x-sin(an)*(pc.y-3.6),3.6+sin(an)*pc.x+cos(an)*(pc.y-3.6));
+      vec3 q=mix(mix(mix(pa,position,m1),pw,m2),pd,m3);
+      float m=m1*(1.-m2)+m2*m3,th=((1.-m1)*m1+(1.-m2)*m2*.3+(1.-m3)*m3*.8)*4.;q.xz+=vec2(sin(uT*.2+se.y*40.+q.y*.4),cos(uT*.17+se.z*40.+q.y*.3))*(.45*(1.-m)+th*1.6+.018);
       q.y+=sin(uT*.25+se.z*30.)*(.4*(1.-m)+.015)+th*se.y*2.;q.y=abs(q.y);
       vec4 v=viewMatrix*modelMatrix*vec4(q,1.);float d=-v.z;gl_Position=projectionMatrix*v;
       gl_PointSize=clamp(uPx*(.010+.022*se.y*se.y)*mix(1.6,1.,m)/max(d,.1),1.,uPx*.012);
       float tw=.7+.3*sin(uT*(.6+se.x)+se.z*60.);
-      a=uA*tw*mix(.15*step(.45,se.z),se.w*.5,m)*smoothstep(.6,3.5,d)*exp(-d*.012);c=mix(vec3(1.,.52,.16),vec3(1.,.84,.55),se.y*se.y);}`,
+      a=uA*tw*mix(.15*step(.45,se.z),mix(se.w,.8,m3)*.5,m)*smoothstep(.6,3.5,d)*exp(-d*.012);c=mix(vec3(1.,.52,.16),vec3(1.,.84,.55),se.y*se.y);}`,
     fragmentShader:`varying float a;varying vec3 c;void main(){float d=length(gl_PointCoord-.5)*2.;float k=exp(-d*d*4.)*smoothstep(1.,.7,d);gl_FragColor=vec4(c*a*k*1.5,1.);}`}));
   pts.frustumCulled=false;W.add(pts);
 
@@ -661,15 +934,23 @@ function world(){
     const beat=.9+.1*Math.sin(t*.8)*br,near=sm(2.6,4.2,P),bst=1+glowBoost*.5;
     const door=(3.2-open*2.68)*(1-past)*beat;
     blaze.visible=door>.01;blaze.userData.u.uI.value=door;
+    const thru=sm(5.35,5.68,P),inU=sm(5.8,6.3,P),fill=sm(6.75,7.5,P),end=sm(7.95,8.35,P);
+    mirror.visible=halo.visible=ringM.visible=P<5.95;
     mirror.userData.u.uI.value=(.7+.35*near)*bst*beat;halo.userData.u.uI.value=.9*bst*beat;
+    core.visible=P>5.8;core.userData.u.uI.value=(.25*inU+1.05*fill)*beat*(1-.75*end);urnM.visible=P>6.2;urnU.uK.value=sm(6.7,7.4,P);
+    seam.visible=P>7.6;seam.userData.u.uI.value=3*sm(7.7,8.2,P)*bst*beat;
     ins.visible=P<.9&&(wide||cam.aspect<.6);ins.material.uniforms.uI.value=1+open;
+    falls.forEach((m,i)=>{const d=m.userData,y=d.y-(calm?0:t*d.v*.5)-sm(5.6,7,P)*9;m.visible=P>5.3&&P<7.6;m.position.y=((y+2)%17+17)%17-2;m.rotation.set(d.r+t*.05*br*d.v,d.r*2+t*.08*br*d.v,0)});
     U.uL.value[0].set(0,5.5,-19.5,(60+50*open)*(1-past));
-    U.uL.value[1].set(RING[0],RING[1],RING[2]+.6,(130+20*near)*bst);
+    if(P>7.6)U.uL.value[0].set(0,5.4,-262.5,16*sm(7.7,8.3,P)*bst);
+    if(P<5.75)U.uL.value[1].set(RING[0],RING[1],RING[2]+.6,(130+20*near)*bst*(1-.6*thru));
+    else U.uL.value[1].set(URN[0],URN[1]+2.6,URN[2],(50*inU+130*fill)*(1-.6*end));
     // a low lamp that walks with you, so the stone is never a void
-    U.uL.value[2].set(cam.position.x-6,1.2,cam.position.z-7,P<1?11*(1-past)+3:5);
-    U.uGPos.value.set(...(P<.93?[0,6,-20]:RING));U.uGI.value=P<.93?.25+.45*open*(1-sm(.8,.93,P)):sm(.93,1.3,P)*(.8+.25*near)*bst;
-    pu.uM.value=sm(1.7,3.75,P);pu.uA.value=sm(.75,1.2,P);
-    if(!wide)pu.uA.value*=.8;
+    U.uL.value[2].set(cam.position.x-6,1.2,cam.position.z-7,P<1?11*(1-past)+3:P>8?14:5);
+    const focus=P<.93?[0,6,-20]:P<5.75?RING:P<8.02?[URN[0],URN[1]+2,URN[2]]:SEAL;
+    U.uGPos.value.set(...focus);U.uGI.value=P<.93?.25+.45*open*(1-sm(.8,.93,P)):P<5.75?sm(.93,1.3,P)*(.8+.25*near)*bst*(1-sm(5.6,5.75,P)):P<8.02?(.55*inU+.45*fill)*(1-sm(7.8,8.02,P)):.4*sm(8.02,8.35,P)*bst;
+    pu.uM.value=sm(1.7,3.75,P);pu.uM2.value=sm(5.4,6.05,P);pu.uM3.value=sm(6.75,7.6,P);pu.uA.value=sm(.75,1.2,P);
+    if(!wide)pu.uA.value*=.8;pu.uA.value*=1-.5*end;
 
     U.uRes.value.set(w,h);
     // reflection: the same world, turned over
@@ -680,15 +961,15 @@ function world(){
     mB.uniforms.t.value=rtS.texture;mB.uniforms.px.value.set(1/w,1/h);draw(mB,rtB[0]);
     const g=(a,b,x,y)=>{mG.uniforms.t.value=a.texture;mG.uniforms.d.value.set(x,y);draw(mG,b)};
     // shafts read the sharp bright pass
-    v3.set(...(P<.93?[0,5.6,-20]:RING)).project(cam);const vis=v3.z<1?1:0;
-    mR.uniforms.t.value=rtB[0].texture;mR.uniforms.s.value.set(v3.x*.5+.5,v3.y*.5+.5);mR.uniforms.k.value=vis*(P<.93?.95-.6*open:.62);draw(mR,rtB[4]);
+    v3.set(...(P<.93?[0,5.6,-20]:focus)).project(cam);const vis=v3.z<1?1:0;
+    mR.uniforms.t.value=rtB[0].texture;mR.uniforms.s.value.set(v3.x*.5+.5,v3.y*.5+.5);mR.uniforms.k.value=vis*(P<.93?.95-.6*open:P<5.75?.62*(1-.6*thru):.6);draw(mR,rtB[4]);
     g(rtB[0],rtB[1],4/w,0);g(rtB[1],rtB[0],0,4/h);g(rtB[0],rtB[1],8/w,0);
     g(rtB[1],rtB[2],10/w,0);g(rtB[2],rtB[3],0,10/h);g(rtB[3],rtB[2],24/w,0);g(rtB[2],rtB[3],0,24/h);
-    mF.uniforms.fl.value=.16*sm(.56,.78,P)*(1-sm(.8,1.12,P));mF.uniforms.tm.value=calm?0:t%10;draw(mF,null);
+    mF.uniforms.fl.value=.16*sm(.56,.78,P)*(1-sm(.8,1.12,P))+.14*sm(5.5,5.68,P)*(1-sm(5.72,6.05,P));mF.uniforms.tm.value=calm?0:t%10;draw(mF,null);
 
-    const n=GATES.filter(z=>cam.position.z<z+4).length;
-    if(n!==passed){if(passed>=0&&n>passed)bell(n-1);passed=n;document.querySelectorAll('#gates li').forEach((l,i)=>l.classList.toggle('on',i<n))}
-    if(au&&au.on){au.lp.frequency.setTargetAtTime(180+open*520+near*500,au.c.currentTime,.6);au.ng.gain.setTargetAtTime(.02+.10*sm(.2,.7,P)*(1-past)+.012,au.c.currentTime,.5)}
+    const n=GATES.filter(z=>P>1&&cam.position.z<z+4).length;
+    if(n!==passed){if(passed>=0&&n>passed)bell(n-1);passed=n;document.querySelectorAll('.gates li').forEach((l,i)=>l.classList.toggle('on',i<n))}
+    if(au&&au.on){au.lp.frequency.setTargetAtTime(180+open*520+near*(1-inU)*500+fill*620*(1-end),au.c.currentTime,.6);au.ng.gain.setTargetAtTime(.02+.10*sm(.2,.7,P)*(1-past)+.012,au.c.currentTime,.5)}
   }
   size();
   return{render,size,slower(){if(q>.5){q*=.8;size();return true}}};
@@ -696,7 +977,7 @@ function world(){
 
 /* ---------- run ---------- */
 let wo=null;
-try{if(!window.THREE)throw 0;wo=world();root.classList.add('ready')}catch(e){root.classList.add('flat');document.querySelectorAll('#gates li').forEach(l=>l.classList.add('on'))}
+try{if(!window.THREE)throw 0;wo=world();root.classList.add('ready')}catch(e){root.classList.add('flat');document.querySelectorAll('.gates li').forEach(l=>l.classList.add('on'))}
 function resize(){layoutPins();wo&&wo.size();readScroll()}
 addEventListener('resize',resize);addEventListener('load',resize);document.fonts.ready.then(resize);
 resize();p=target;fadeCopy();
@@ -704,9 +985,9 @@ let last=0,slow=0,cnt=0;
 function frame(n){
   requestAnimationFrame(frame);
   const dt=Math.min((n-last)/1000,.1);last=n;
-  readScroll();p=calm?target:lerp(p,target,1-Math.exp(-dt*4.5));if(Math.abs(p-target)<1e-5)p=target;fadeCopy();
+  readScroll();if(Math.abs(target-p)>1.4){p=target;if(!calm&&wo)$('#stage').animate([{opacity:0},{opacity:1}],{duration:1400,easing:'ease-out'})}p=calm?target:lerp(p,target,1-Math.exp(-dt*4.5));if(Math.abs(p-target)<1e-5)p=target;fadeCopy();
   if(!wo)return;
-  const c=$('#plain').getBoundingClientRect();if(c.top<=0&&c.bottom>=innerHeight)return; // nothing of the scene is showing
+  const c=$('#plain').getBoundingClientRect();if(c.top<=0&&c.bottom>=innerHeight){p=target;return} // nothing of the scene is showing
   // keep it fluid: drop resolution if the machine is struggling
   if(dt>0){slow+=dt;if(++cnt===40){if(slow/40>.026)wo.slower();slow=cnt=0}}
   wo.render(p,calm?0:n/1000);
