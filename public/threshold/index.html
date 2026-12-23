@@ -158,9 +158,12 @@ input[type=range]:focus-visible{outline:2px solid var(--goldsoft);outline-offset
 .more{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 48px;margin:52px 0 28px}
 .more p{color:var(--soft)}.more strong{display:block;font:400 28px/1.2 var(--serif);color:var(--goldsoft);margin-bottom:6px}
 #guide{display:grid;grid-template-columns:minmax(0,.85fr) 1.15fr;gap:48px 88px;align-items:center}
-figure{margin:0}#guide svg{display:block;width:100%;max-width:460px;margin:auto}
+figure{margin:0;position:relative;width:100%;max-width:500px;justify-self:center;padding:14px 14px 0;border:1px solid #c8a45a90;border-bottom:0;border-radius:999px 999px 0 0}
+#guide img{display:block;width:100%;height:auto;border-radius:999px 999px 0 0}
+figure::after{content:"";position:absolute;inset:auto -1px 0;height:34%;background:linear-gradient(transparent,var(--night))}
+.reads{display:flex;align-items:center;gap:18px;margin-top:20px}.copy .reads p{margin:0}.reads img{width:76px;height:76px;border-radius:50%;flex:none;border:1px solid var(--gold);box-shadow:0 0 0 4px #0a0b10}
 #guide ul{list-style:none;padding:0;margin:34px 0 20px;border-bottom:1px solid var(--line)}#guide li{padding:15px 0;border-top:1px solid var(--line);color:var(--soft)}#guide li b{display:block;font:400 24px/1.2 var(--serif);color:var(--ivory);margin-bottom:3px}
-@media(max-width:860px){#guide{grid-template-columns:1fr}#guide svg{max-width:280px}}
+@media(max-width:860px){#guide{grid-template-columns:1fr}figure{max-width:320px}}
 #oracle{background:radial-gradient(ellipse 60% 80% at 22% 50%,#c8a45a2e,transparent 70%),#0d0f17}
 #oracle .band{display:grid;grid-template-columns:minmax(0,.8fr) 1.2fr;gap:40px 80px;align-items:center}
 .orb{position:relative;aspect-ratio:1;width:min(100%,400px);justify-self:center;border-radius:50%;background:radial-gradient(circle,#fff3d6 0,#e3c98f 9%,#c8a45a66 26%,#c8a45a14 52%,transparent 68%)}
@@ -368,15 +371,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 <section class="call"><p>You have looked everywhere else.</p><a class="btn" href="#request">Request a Key</a></section>
 
 <section class="band" id="guide">
-  <figure><svg viewBox="0 0 400 520" role="img" aria-label="A robed figure standing in an arch of light">
-    <defs><radialGradient id="gl" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#ffe9b8"/><stop offset=".35" stop-color="#d9b56c"/><stop offset="1" stop-color="#3a2f1c"/></radialGradient>
-    <linearGradient id="wa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d7243"/><stop offset="1" stop-color="#14120f"/></linearGradient>
-    <linearGradient id="ro" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a3b22"/><stop offset=".18" stop-color="#14120f"/><stop offset=".82" stop-color="#14120f"/><stop offset="1" stop-color="#4a3b22"/></linearGradient>
-    <clipPath id="ac"><path d="M0 520V200a200 200 0 0 1 400 0v320Z"/></clipPath></defs>
-    <g clip-path="url(#ac)"><path fill="url(#gl)" d="M0 0h400v520H0z"/><circle cx="200" cy="205" r="128" fill="none" stroke="#fff3d6" stroke-width="3"/>
-    <path fill="url(#wa)" d="M0 425h400v95H0z"/>
-    <path fill="url(#ro)" d="M200 148c17 0 27 14 27 33 0 14-5 26-12 32 1 8 5 12 15 16 21 8 29 20 31 48 4 58 13 112 25 168-28 8-144 8-172 0 12-56 21-110 25-168 2-28 10-40 31-48 10-4 14-8 15-16-7-6-12-18-12-32 0-19 10-33 27-33Z"/>
-    <path fill="none" stroke="#fff3d6" stroke-opacity=".5" d="M120 462h160M145 478h110M168 494h64"/></g></svg></figure>
+  <figure><img src="img/victor-portrait.jpg" width="1000" height="1300" alt="Victor sits against a dark wall, half in shadow, looking toward the light" loading="lazy"></figure>
   <div>
     <h2>Victor, Master Guide</h2>
     <p class="sub">One person knows your whole path. Victor reads your request, holds the first conversation with you, and walks beside you from the first gate to the ninetieth day.</p>
@@ -387,7 +382,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
       <li><b>At gate nine</b>Victor reads your intention with you, and sits with you at the Council.</li>
       <li><b>Through the ninety days</b>Four conversations, until you stand on your own ground.</li>
     </ul>
-    <p class="note">Preview: Victor’s portrait and own words will come here.</p>
+    <p class="note">Preview: Victor’s own words will come here.</p>
   </div>
 </section>
 
@@ -478,7 +473,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 
 <section class="film" id="request"><div class="pin"><div class="copy">
   <h2>It is time to go inward.</h2>
-  <p>Tell us who you are and what brings you. Victor reads every request.</p>
+  <div class="reads"><img src="img/victor-face.jpg" width="76" height="76" alt="Victor, smiling"><p>Tell us who you are and what brings you. Victor reads every request.</p></div>
   <form id="ask">
     <fieldset><legend>I would like to</legend><div class="pick">
       <label><input type="radio" name="want" id="want-key" value="Request a Key" checked><span>Request a Key</span></label>
