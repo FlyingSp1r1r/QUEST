@@ -8,7 +8,10 @@ import { LEVELS } from "@/content/quest";
 
 type Row = { profile: Profile; state: QuestState; last: string | null };
 
+type Request = { id: string; created_at: string; want: string; name: string; contact: string; heard_from: string; friend: string | null; why: string; brings: string | null };
+
 export default function Guide() {
+  const [requests, setRequests] = useState<Request[]>([]);
   const [rows, setRows] = useState<Row[] | null>(null);
   const [denied, setDenied] = useState<string | null>(null);
   const [me, setMe] = useState<string | null>(null);
@@ -20,12 +23,14 @@ export default function Guide() {
     setMe(id);
     const { data: meP } = await sb.from("profiles").select("role").eq("id", id).single();
     if (!meP || !["guide", "admin"].includes(meP.role)) { setDenied("This space is for guides."); return; }
-    const [p, c, s, k] = await Promise.all([
+    const [p, c, s, k, r] = await Promise.all([
       sb.from("profiles").select("*").eq("role", "seeker").order("created_at"),
       sb.from("quest_completions").select("user_id,quest_id,reflection,completed_at"),
       sb.from("level_seals").select("user_id,level,sealed_at"),
       sb.from("attunement_checkins").select("user_id,day,physical,emotional,mental,spiritual").order("day"),
+      sb.from("requests").select("id,created_at,want,name,contact,heard_from,friend,why,brings").is("answered_at", null).order("created_at"),
     ]);
+    setRequests(r.data ?? []);
     setRows((p.data ?? []).map((profile: Profile) => {
       const completions = (c.data ?? []).filter((x) => x.user_id === profile.id);
       const state: QuestState = {
@@ -44,6 +49,11 @@ export default function Guide() {
     const sb = supabase();
     if (!sb || !me) return;
     const { error } = await sb.from("level_seals").insert({ user_id: userId, level, sealed_by: me });
+    if (error) alert(error.message); else load();
+  };
+
+  const answered = async (id: string) => {
+    const { error } = (await supabase()?.from("requests").update({ answered_at: new Date().toISOString() }).eq("id", id)) ?? {};
     if (error) alert(error.message); else load();
   };
 
@@ -84,6 +94,21 @@ export default function Guide() {
                 {rows.length === 0 && <tr><td colSpan={6} className="p-8 text-center text-mist">No seekers yet.</td></tr>}
               </tbody>
             </table>
+          </div>
+        )}
+        {rows && requests.length > 0 && (
+          <div className="space-y-4">
+            <h2 className="font-serif text-3xl">At the door</h2>
+            {requests.map((q) => (
+              <div key={q.id} className="card space-y-2 p-6">
+                <p className="text-xs uppercase tracking-widest text-mist">{q.want} · {new Date(q.created_at).toLocaleDateString()}</p>
+                <p className="font-serif text-2xl">{q.name}</p>
+                <p className="text-sm text-mist">{q.contact} · {q.heard_from === "friend" ? `Friend: ${q.friend ?? "not named"}` : q.heard_from === "met" ? "Has met Victor" : "Found the site alone"}</p>
+                <p className="whitespace-pre-wrap">{q.why}</p>
+                {q.brings && <p className="text-sm text-mist">{q.brings}</p>}
+                <button onClick={() => answered(q.id)} className="btn-gold py-1.5">Mark as answered</button>
+              </div>
+            ))}
           </div>
         )}
         <p className="text-xs text-mist">Journals stay private: guides never see them. Gates for levels 9 and 10 are opened only after the Council call.</p>
