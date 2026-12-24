@@ -248,7 +248,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   .pin{justify-content:flex-end;padding-bottom:92px}
   section:not(#threshold)>.pin::before{position:absolute;inset:34% 0 0;background:linear-gradient(transparent,#0a0b10d0 45%,#0a0b10f0);z-index:-1}
   h1{display:flex;justify-content:center;align-items:flex-start;gap:.24em;padding:max(84px,11vh) 0 0;font-size:clamp(44px,13.5vw,96px)}
-  #request .pin::before{inset:0!important;background:linear-gradient(transparent,#0a0b10e6 26vh)!important}
+  #request .pin::before{inset:0 0 -24vh!important;background:linear-gradient(transparent,#0a0b10e6 26vh,#0a0b10e6 calc(100% - 26vh),transparent)!important}
   header{gap:4px 18px;font-size:14px}
   .gates{margin-top:24px;gap:12px}
   .copy p{margin-top:16px}
@@ -369,7 +369,7 @@ function layoutPins(){pins.forEach(n=>{n.style.top=Math.min(0,innerHeight-n.offs
 function fadeCopy(){
   $('header').classList.toggle('solid',$('#request').getBoundingClientRect().top<-30);
   const vh=innerHeight;
-  pins.forEach((n,i)=>{if(!i)return;const r=n.getBoundingClientRect(),off=r.top>0?r.top/vh:Math.max(0,(vh-r.bottom)/vh);
+  pins.forEach((n,i)=>{if(!i)return;const r=n.getBoundingClientRect(),off=r.top>0?r.top/vh:i===pins.length-1?0:Math.max(0,(vh-r.bottom)/vh);
     n.style.opacity=clamp(1.12-off*2.4);n.style.visibility=off>.6&&!n.contains(document.activeElement)?'hidden':''});
   const o=sm(.02,.3,p),[a,b]=document.querySelectorAll('h1 span'),wide=innerWidth>innerHeight&&innerWidth>760;
   a.style.opacity=b.style.opacity=1-sm(.12,.42,p);
