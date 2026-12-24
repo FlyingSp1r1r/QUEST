@@ -8,11 +8,12 @@ create table if not exists public.requests (
   heard_from text not null check (heard_from in ('friend', 'curious', 'met')),
   friend text check (char_length(friend) <= 120),
   why text not null check (char_length(why) between 1 and 3000),
+  brings text check (char_length(brings) <= 400),
   answered_at timestamptz
 );
 alter table public.requests enable row level security;
 revoke all on public.requests from anon, authenticated;
-grant insert (want, name, contact, heard_from, friend, why) on public.requests to anon, authenticated;
+grant insert (want, name, contact, heard_from, friend, why, brings) on public.requests to anon, authenticated;
 grant select, update (answered_at) on public.requests to authenticated;
 drop policy if exists "requests send" on public.requests;
 create policy "requests send" on public.requests for insert to anon, authenticated with check (true);

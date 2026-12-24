@@ -3,11 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>The Quest</title>
-<meta name="description" content="Know thyself. A private journey through ten gates, crossed one at a time.">
+<meta name="description" content="Know thyself. A private journey through ten gates, crossed one at a time, with a Master Guide beside you.">
 <link rel="canonical" href="https://onesacredquest.com/">
+<meta property="og:type" content="website">
 <meta property="og:title" content="The Quest">
 <meta property="og:description" content="The only way out is in.">
 <meta property="og:url" content="https://onesacredquest.com/">
+<meta property="og:image" content="https://onesacredquest.com/home/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a0b10">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -256,7 +259,6 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:560px){header .cta{padding:0 16px}.snd em{position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}.gates span{font-size:15px}.gates strong{font-size:23px}}
 .snd em{font-style:normal}
 @media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important}}
-@media(max-width:560px){#have{display:none}}
 .trap{position:absolute;left:-9999px}
 </style>
 </head>
@@ -266,7 +268,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 <header>
   <a class="mark" href="#threshold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M12 2c3 3.5 3 8.5 0 12-3-3.5-3-8.5 0-12Z"/><path d="M12 14v8M12 18c-2-.3-3.4-1.5-4-3.5M12 18c2-.3 3.4-1.5 4-3.5"/></svg>Sacred Tierra</a>
   <button class="snd" id="snd" aria-pressed="false" aria-label="Sound"><i aria-hidden="true"><b></b><b></b><b></b></i><em>Sound</em></button>
-  <a class="l" id="have" href="https://quest-one-eta.vercel.app/login">I have a Key</a>
+  <nav><a class="l" href="#gates-map">The ten gates</a><a class="l" href="#receive">What you receive</a><a class="l" href="#guide">Your guide</a><a class="l" href="#return">Integration</a><a class="l" href="#price">Price</a><a class="l" href="#questions">Questions</a></nav>
   <a class="l cta" href="#request">Request a Key</a>
 </header>
 
@@ -276,7 +278,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   <div class="enter">
     <p id="greet">Carved at the temple of Delphi, where the seekers came in.</p>
     <button class="btn" id="enter">Enter</button>
-    <div class="alt"><button class="quiet" id="silent">Enter in silence</button><a class="quiet" href="#request">Go straight to the door</a></div>
+    <div class="alt"><button class="quiet" id="silent">Enter in silence</button><a class="quiet" href="#plain">Skip to the details</a></div>
   </div>
 </div></section>
 
@@ -287,7 +289,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 
 <section class="film" id="quest"><div class="pin"><div class="copy">
   <h2>The Quest begins with what is missing.</h2>
-  <p>It is a private journey through ten gates, crossed one at a time, with a Master Guide beside you.</p>
+  <p>It is a private journey through ten gates, crossed one at a time, with a Master Guide, physicians and therapists beside you.</p>
   <p>First you become lighter. Then stronger. Then open.</p>
 </div></div></section>
 
@@ -305,6 +307,155 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   <h2>Who is looking back?</h2>
   <p class="big">That is the only question the Quest asks. Everything else is how you get to the answer.</p>
 </div></div></section>
+
+<div id="plain">
+<section class="band" id="start">
+  <h2>Here it is, in plain words.</h2>
+  <div class="lead">
+    <p>The Quest is a guided preparation programme for people who have built a full life and feel there is more to it. You move through ten gates. At each one there is real work to do, and a person who knows you decides with you when you are ready for the next.</p>
+    <p>It works on four levels at once: the body, the emotions, the mind and the spirit. Part of it happens with people, in person or by call. Part of it happens alone, every day, with the Quest app in your pocket.</p>
+  </div>
+  <div class="ways">
+    <a href="#gates-map"><strong>I am curious</strong><span>See what happens at each of the ten gates.</span></a>
+    <a href="#request" data-from="friend"><strong>A friend told me</strong><span>Say who sent you, and ask for your own Key.</span></a>
+    <a href="https://quest-one-eta.vercel.app/login"><strong>I have a Key</strong><span>Open the app and begin at the first gate.</span></a>
+  </div>
+</section>
+
+<section class="band" id="reading">
+  <h2>First, we listen to you.</h2>
+  <p class="sub">No one is handed the same path. Before the first gate we gather what your body and your days are already saying. Try it now: where are you today, from empty to full?</p>
+  <div class="read">
+    <div class="sliders">
+      <label for="b0">Body<input type="range" id="b0" min="1" max="10" value="5"></label>
+      <label for="b1">Emotions<input type="range" id="b1" min="1" max="10" value="5"></label>
+      <label for="b2">Mind<input type="range" id="b2" min="1" max="10" value="5"></label>
+      <label for="b3">Spirit<input type="range" id="b3" min="1" max="10" value="5"></label>
+      <p id="said" aria-live="polite">Move the four lines. The shape is yours alone.</p>
+      <a class="btn" href="#request" id="bring">Bring this with my request</a>
+    </div>
+    <svg id="sigil" viewBox="-200 -200 400 400" role="img" aria-label="A shape drawn from your four answers"></svg>
+  </div>
+  <h3>Then your days speak for themselves.</h3>
+  <p class="sub">Choose what you already wear. You decide what is shared, and you can stop sharing at any time.</p>
+  <div class="wear" id="wear"></div>
+  <div class="more">
+    <p><strong>Your blood</strong>A full panel, read with you by a physician before you begin and again at gate eight.</p>
+    <p><strong>Your story</strong>Guided questions in the app, answered in your own time, before you say it aloud to a therapist.</p>
+    <p><strong>Your habits</strong>Food, movement, screens, alcohol. An honest list, seen only by you and your team.</p>
+  </div>
+  <p class="note">We are building these connections into the app. Until then, tell us what you wear and we read it with you.</p>
+</section>
+
+<section class="band" id="gates-map">
+  <h2>Ten gates, crossed one at a time.</h2>
+  <p class="sub">First lighter, then stronger, then open. Choose a gate to look inside.</p>
+  <div class="arcade" id="arcade" role="group" aria-label="The ten gates"></div>
+  <div class="inside" id="inside" aria-live="polite"></div>
+</section>
+
+<section class="band" id="receive">
+  <h2>What you receive</h2>
+  <dl class="get">
+    <div><dt>A physician</dt><dd>Bloodwork and a consultation before you begin, a second full review at gate eight, and a last medical confirmation before the Council.</dd></div>
+    <div><dt>A therapist</dt><dd>Private sessions to tell your story once, fully, then to close what the clearing has opened.</dd></div>
+    <div><dt>Your Master Guide</dt><dd>Your first conversation, your breathwork, your silent retreat, and a voice that answers between the gates.</dd></div>
+    <div><dt>A body programme</dt><dd>Twenty-one days of clean eating, thirty without alcohol, then breath, cold and strength, each at the right moment.</dd></div>
+    <div><dt>The Quest app</dt><dd>Your daily practice, your readings, a private journal, a library of rare texts, and the Oracle at any hour.</dd></div>
+    <div><dt>Ninety days of return</dt><dd>A daily practice, four conversations, two Circles and a sealed letter, so that what you found holds in ordinary life.</dd></div>
+  </dl>
+</section>
+
+<section id="oracle"><div class="band">
+  <div class="orb" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div>
+    <h2>At three in the morning, the Oracle is awake.</h2>
+    <p class="sub">It is your concierge for the whole path, day and night. Ask it what to eat today, why a gate matters, what to do with a restless night, or who to call.</p>
+    <p class="sub">The Oracle is an artificial intelligence. It is not a doctor, and it knows when to send you to a person.</p>
+    <div class="asks" id="asks"></div>
+  </div>
+</div></section>
+
+<section class="call"><p>You have looked everywhere else.</p><a class="btn" href="#request">Request a Key</a></section>
+
+<section class="band" id="guide">
+  <figure><img src="/home/img/victor-portrait.jpg" width="1000" height="1300" alt="Victor sits against a dark wall, half in shadow, looking toward the light" loading="lazy"></figure>
+  <div>
+    <h2>Victor, Master Guide</h2>
+    <p class="sub">One person knows your whole path. Victor reads your request, holds the first conversation with you, and walks beside you from the first gate to the ninetieth day.</p>
+    <p class="sub">Victor is Swiss, and takes confidentiality seriously. What you say stays with you and the people who care for you.</p>
+    <ul>
+      <li><b>Before the first gate</b>A free conversation of thirty minutes, to see if this is the right path and the right time.</li>
+      <li><b>At gates one, five and seven</b>Your why, your first breathwork, and the practice of staying present. Victor opens these gates with you.</li>
+      <li><b>At gate nine</b>Victor reads your intention with you, and sits with you at the Council.</li>
+      <li><b>Through the ninety days</b>Four conversations, until you stand on your own ground.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="people">
+  <h2>You cannot rush a gate. A person opens it.</h2>
+  <p class="sub">Your own work moves you forward. The decision to go on is taken with someone who has sat with you.</p>
+  <div class="who" id="who-opens"></div>
+</section>
+
+<section class="band" id="return">
+  <h2>Then you bring it home.</h2>
+  <p class="sub">What you see matters less than what you do with it. The next ninety days are the heart of the work, and no one goes back to daily life alone.</p>
+  <div class="phases">
+    <article><h3>Landing</h3><p class="when">Days 0 to 3</p><p>Come back gently. Rest, warm food, early nights, no big decisions.</p>
+      <ul><li><b>Day 1</b>The Return. Three words that hold the journey.</li><li><b>48 hours</b>First conversation with your Guide.</li></ul></article>
+    <article><h3>Listening</h3><p class="when">Days 4 to 21</p><p>Receive what stayed with you, without hurrying to understand it.</p>
+      <ul><li><b>Week 1</b>Second conversation.</li><li><b>Week 2</b>First Circle: what is still alive in me?</li></ul></article>
+    <article><h3>Cultivating</h3><p class="when">Weeks 4 to 8</p><p>Choose the changes that matter, and practise them on purpose.</p>
+      <ul><li><b>Month 1</b>Third conversation.</li><li><b>Day 40</b>A sealed letter to the person you will be on day 90.</li></ul></article>
+    <article><h3>Embodying</h3><p class="when">Months 2 to 3</p><p>What you saw becomes how you live, work and love.</p>
+      <ul><li><b>Month 2</b>Second Circle: what is becoming real?</li><li><b>Day 90</b>You open the letter. The cycle is closed.</li></ul></article>
+  </div>
+
+  <div class="pause">
+    <div><h3>The Daily Pause</h3><p class="sub">Twenty minutes, alone, every day. Choose a step.</p></div>
+    <div class="steps" id="steps" role="group" aria-label="The six steps of the Daily Pause"></div>
+    <p id="step" aria-live="polite"></p>
+  </div>
+
+  <div class="pair">
+    <div><h3>Every shift is noticed</h3><p>Each evening you give eight parts of your life a number and one line. Sleep. Emotions. Energy. Reactions. Cravings. Relationships. Creativity. Presence. Your Guide reads the pattern with you, beside what your ring or watch has seen.</p></div>
+    <div><h3>Every insight becomes a seed</h3><p>One small act, under five minutes, tended for twenty-one days.</p><blockquote>I have been living too fast to feel my life. So every morning I drink my first tea in silence, looking outside.</blockquote></div>
+    <div><h3>The people around you</h3><p>How to speak about it with a partner, with children, at work. When to say little, and which conversations cannot wait.</p></div>
+    <div><h3>If it gets hard</h3><p>You know what is normal, what needs a call, and who to ring first. When you need more than a Guide, we help you reach the right professional.</p></div>
+  </div>
+</section>
+
+<section id="price"><div class="band">
+  <h2>What it costs</h2>
+  <div id="offers">
+    <article class="main"><h3>The Quest</h3><p class="amt">AED 110,000</p><p class="usd">about USD 30,000, over about nine months</p>
+      <p>The whole path. The Mirror, then the cleanse, the private sessions and the breathwork, then breath, strength and silence, with a second medical review. The ninety days of return and your first year in the Circle are included.</p>
+      <a class="btn dark" href="#request" data-want="call">Book a first conversation</a></article>
+    <div class="other">
+      <article><h3>The Mirror</h3><p class="usd">six weeks, price shared in conversation</p><p>For those who want to see clearly first. The app, bloodwork with a physician, two therapy sessions and a personal map in writing. Credited in full if you continue within thirty days.</p></article>
+      <article><h3>The Private Quest</h3><p class="usd">four people a year, price shared in conversation</p><p>A private session with Victor every week, and a direct line in between.</p></article>
+      <article><h3>The Circle</h3><p class="usd">for those who have completed the Quest</p><p>You stay close to your guide, and to the people who walked it too.</p></article>
+    </div>
+  </div>
+  <p class="foot">It starts with a free thirty-minute conversation. Payment comes only after it, never on this site.</p>
+</div></section>
+
+<section class="band" id="questions">
+  <h2>Questions people ask first</h2>
+  <div class="qa">
+    <details open><summary>What is behind the tenth gate?</summary><p>We do not describe it here. At gate nine you meet the Council and everything is explained to you. There is a last medical screening, and nothing goes further without your informed consent. You are free to stop there.</p></details>
+    <details><summary>How long does it take?</summary><p>About nine months for the whole path. Nobody is hurried, so your own time may be longer.</p></details>
+    <details><summary>Is this medical treatment?</summary><p>No. The Quest is a preparation programme and does not replace medical care. Physicians and therapists are part of it so that it is done safely.</p></details>
+    <details><summary>What if the physician says I am not ready?</summary><p>The medical screening has three answers: green, amber, or not now. With amber or not now, you look after that first, and the gate waits for you.</p></details>
+    <details><summary>Who will know that I am doing this?</summary><p>You, and the people who walk with you. The Quest is confidential by design, and your journal in the app is private.</p></details>
+    <details><summary>What happens to what I write here?</summary><p>Your request is kept in a private database that only Victor and the Quest team can read. If you ask Victor to delete it, it is deleted.</p></details>
+    <details><summary>Do I need to believe in anything?</summary><p>No. The library holds old Hermetic, Stoic and Taoist texts because they ask good questions. You keep what is true for you.</p></details>
+    <details><summary>Can I bring someone with me?</summary><p>Yes. Later on the path you may hold a Key for someone you love. Keys are gifts. No one earns a commission on a friend.</p></details>
+  </div>
+</section>
+</div>
 
 <section class="film long" id="inward"><div class="pin"><div class="copy">
   <h2>The only way out is in.</h2>
@@ -330,7 +481,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 
 <section class="film" id="request"><div class="pin"><div class="copy">
   <h2>It is time to go inward.</h2>
-  <div class="reads"><img src="/door/img/victor-face.jpg" width="76" height="76" alt="Victor, smiling"><p>Tell us who you are and what brings you. Victor reads every request.</p></div>
+  <div class="reads"><img src="/home/img/victor-face.jpg" width="76" height="76" alt="Victor, smiling"><p>Tell us who you are and what brings you. Victor reads every request.</p></div>
   <form id="ask">
     <fieldset><legend>I would like to</legend><div class="pick">
       <label><input type="radio" name="want" id="want-key" value="Request a Key" checked><span>Request a Key</span></label>
@@ -340,15 +491,23 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
     <label for="from">How did you hear about us?<select id="from" name="from"><option value="friend">A friend told me</option><option value="curious">I found you myself</option><option value="met">I have met Victor</option></select></label>
     <label for="friend" id="friend-row">Who sent you?<input id="friend" maxlength="120" name="friend" autocomplete="off"></label>
     <label for="seek">Why now?<textarea id="seek" maxlength="3000" name="why" rows="2" required></textarea></label>
-    <label class="trap" aria-hidden="true">Leave this empty<input id="site" name="site" tabindex="-1" autocomplete="off"></label>
+    <p class="carry" id="carry" hidden></p>
     <button class="btn" id="send">Request a Key</button>
+    <label class="trap" aria-hidden="true">Leave this empty<input id="site" name="site" tabindex="-1" autocomplete="off"></label>
     <p class="note" id="note" role="status">Your words go only to Victor and the Quest team.</p>
   </form>
   <p id="done" role="status" tabindex="-1" hidden></p>
 </div></div></section>
 </main>
 
-<footer><p>Sacred Tierra. Confidential by design. The Quest does not replace medical care.</p><a href="https://quest-one-eta.vercel.app/login">I have a Key</a></footer>
+<button class="pill" id="ask-pill" aria-expanded="false" aria-controls="talk"><i aria-hidden="true"></i>Ask the Oracle</button>
+<aside class="talk" id="talk" role="dialog" aria-label="The Oracle" hidden>
+  <div class="top"><p><strong>The Oracle</strong><span>The concierge of the Quest</span></p><button id="shut" aria-label="Close">Close</button></div>
+  <div class="log" id="log" role="log"></div>
+  <form id="say"><label for="q" class="vh">Your question</label><input id="q" name="question" placeholder="Ask anything about the Quest" autocomplete="off" maxlength="600"><button class="btn">Ask</button></form>
+</aside>
+
+<footer><p>Sacred Tierra. Confidential by design. The Quest is a preparation programme and does not replace medical care.</p><a href="https://quest-one-eta.vercel.app/login">I have a Key</a></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
@@ -367,7 +526,8 @@ function readScroll(){
 }
 function layoutPins(){pins.forEach(n=>{n.style.top=Math.min(0,innerHeight-n.offsetHeight)+'px'})}
 function fadeCopy(){
-  $('header').classList.toggle('solid',$('#request').getBoundingClientRect().top<-30);
+  const pl=$('#plain').getBoundingClientRect();$('header').classList.toggle('solid',pl.top<90&&pl.bottom>70||$('#request').getBoundingClientRect().top<-30);
+  $('#ask-pill').classList.toggle('off',p<.9||innerWidth<=760&&p>7.9||!$('#talk').hidden);
   const vh=innerHeight;
   pins.forEach((n,i)=>{if(!i)return;const r=n.getBoundingClientRect(),off=r.top>0?r.top/vh:i===pins.length-1?0:Math.max(0,(vh-r.bottom)/vh);
     n.style.opacity=clamp(1.12-off*2.4);n.style.visibility=off>.6&&!n.contains(document.activeElement)?'hidden':''});
@@ -418,9 +578,111 @@ function bell(k){
 }
 document.addEventListener('visibilitychange',()=>{if(au)document.hidden?au.c.suspend():au.on&&au.c.resume()});
 
-/* ---------- invitation form (preview only) ---------- */
+/* ---------- invitation form ---------- */
+const LG='Your Master Guide',PH='Your physician',TH='Your therapist',CO='The Council';
+const TEN=[
+ ['The Mirror','The Invitation','Arrive honestly. Name why you are here.',LG,[['Write your why','What you have, and what is still missing.'],['The intake call','A first conversation with your Master Guide.'],['Seven quiet mornings','Ten minutes of silence before your phone.']]],
+ ['The Mirror','The Inventory','See where you stand, without judgement.',PH,[['Medical screening','Bloodwork and a consultation with our physician.'],['Two weeks of sleep data','Wear your ring every night and let the numbers speak.'],['The honest list','Everything you take to change how you feel: drinks, pills, screens, work.']]],
+ ['The Mirror','The Honest Mirror','Meet the pattern behind the pattern.',TH,[['Draw your life line','The peaks, the falls, and the moments you left yourself.'],['Two sessions with your therapist','Say the things you usually skip.'],['A dream journal, fourteen days','Write on waking, before the day erases it.']]],
+ ['The Unburdening','The Great Cleanse','Clear the body so the rest can move.',PH,[['Twenty-one days of clean eating','Simple food, with check-ins from your practitioner.'],['Thirty days without alcohol','Not as punishment. As an experiment in clarity.'],['Attention hygiene','No screens in the bedroom, no notifications after nine.']]],
+ ['The Unburdening','Setting Down','Release what is not yours to hold.',LG,[['Alchemy Breathwork','A first session, guided by your Master Guide.'],['Three unsent letters','To someone you resent, someone you miss, and your younger self.'],['A day in nature, alone','No phone. One notebook. Come back with one sentence.']]],
+ ['The Unburdening','The Forgiving','Make peace with the past so it stops steering.',TH,[['One act of repair','An amends you have postponed for years.'],['Integration session','Look back on the Unburdening with your therapist.'],['A twenty-four hour fast','Only with your physician’s green light.']]],
+ ['The Vessel','The Breath','Learn to stay present when intensity rises.',LG,[['Twenty-one days of breath','Twelve minutes a day, guided in the app.'],['Fourteen days of cold','Ninety seconds, breathing slow. The mind learns it can stay.'],['When did you stay?','One moment this week when you stayed with discomfort.']]],
+ ['The Vessel','The Strength','Build a nervous system that holds more without breaking.',PH,[['Strength training','Three times a week for four weeks.'],['A half-day of silence','With the Circle, guided by your Master Guide.'],['Medical review','Second bloodwork and a consultation.']]],
+ ['The Vessel','The Vow','Say, in your own words, what you are ready to receive.',CO,[['Write your intention','One page. Your Master Guide reads it with you.'],['Meet the Council','Your Master Guide and the Medical Director.'],['Final screening and consent','The last medical confirmation, and your informed consent.']]],
+ ['The Sealed Door','The Sealed Door','Wait. When the door opens, you will know.',CO,[]]];
+const WORDS=['one','two','three','four','five','six','seven','eight','nine','ten'];
+$('#arcade').innerHTML=TEN.map((g,i)=>`<button type="button" id="g${i+1}" style="--i:${i}" class="${i>8?'sealed':''}" aria-label="Gate ${WORDS[i]}, ${g[1]}"></button>`).join('');
+function look(i){const g=TEN[i];
+  [...$('#arcade').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+  $('#inside').innerHTML=`<div><p class="st">Gate ${WORDS[i]}${i<9?', '+g[0]:''}</p><h3>${g[1]}</h3><p class="in">${g[2]}</p><p class="by">Opened by ${g[3].replace(/^Y/,'y').replace(/^T/,'t')}.</p></div>`+
+    (g[4].length?`<ul>${g[4].map(t=>`<li><strong>${t[0]}</strong><span>${t[1]}</span></li>`).join('')}</ul>`:'<p class="in">There is no list for this gate. What lies beyond it is spoken of with the Council, never here.</p>');
+}
+$('#arcade').addEventListener('click',e=>{const b=e.target.closest('button');if(b)look([...b.parentNode.children].indexOf(b))});
+look(0);
+$('#who-opens').innerHTML=[[LG,'Master Guide'],[PH,'Physician'],[TH,'Therapist'],[CO,'The Council']].map(([k,n])=>`<div><strong>${n}</strong><p>${TEN.map((g,i)=>`<i class="${g[3]===k?'y':''}">${i+1}</i>`).join('')}</p></div>`).join('');
+
+/* ---------- first reading: four answers, one shape. It stays in this browser. ---------- */
+const BODY=['body','emotions','mind','spirit'],rng=[0,1,2,3].map(i=>$('#b'+i));
+const SAY=['Your body is asking to be heard first. That is where the path begins, at gates two and four.',
+ 'Something you feel is asking for room. Gates three, five and six are made for it.',
+ 'Your mind has been working alone. Gates four and seven teach it to rest.',
+ 'The question behind the questions is awake. Gate one begins there, and gate nine returns to it.'];
+let moved=false;
+function sigil(){
+  const v=rng.map(e=>+e.value),A=Math.PI/2;let out='';
+  for(let k=0;k<13;k++){
+    const f=.16+.84*k/12;let d='';
+    for(let i=0;i<=120;i++){
+      const a=i/120*Math.PI*2,q=a/A,j=Math.floor(q)%4,t=q-Math.floor(q),e=(1-Math.cos(t*Math.PI))/2,r=lerp(v[j],v[(j+1)%4],e);
+      const R=(34+r*14.5)*f*(1+.11*Math.cos(a*8)*f),b=a-A+k*.035*(v[0]-v[2])/4;
+      d+=(i?'L':'M')+(Math.cos(b)*R).toFixed(1)+' '+(Math.sin(b)*R).toFixed(1);
+    }
+    out+=`<path d="${d}Z" fill="${k===12?'#c8a45a12':'none'}" stroke="#e3c98f" stroke-opacity="${(.22+.6*f*f).toFixed(2)}" stroke-width="${k===12?2:1}"/>`;
+  }
+  $('#sigil').innerHTML=out+'<circle r="7" fill="#fff3d6"/>';
+  if(moved){const lo=Math.min(...v),i=v.indexOf(lo);$('#said').textContent=lo===Math.max(...v)?'You are even on all sides. The first gate will ask what that evenness costs, or gives.':SAY[i]}
+}
+rng.forEach(e=>e.addEventListener('input',()=>{moved=true;sigil();carry()}));sigil();
+const WEAR=[['Oura Ring','Sleep, recovery, and how your nervous system settles at night.'],['WHOOP','Strain, recovery, and the days you push too far.'],['Apple Watch','Heart, movement and sleep, through Apple Health.'],['Something else','Tell us in your request, and we will see what it can say.']];
+$('#wear').innerHTML=WEAR.map((w,i)=>`<label><input type="checkbox" id="w${i}" value="${w[0]}"><span><strong>${w[0]}</strong>${w[1]}</span></label>`).join('');
+function carry(){
+  const on=[...document.querySelectorAll('#wear :checked')].map(e=>e.value),b=[];
+  if(moved)b.push('your first reading ('+rng.map((e,i)=>BODY[i]+' '+e.value).join(', ')+')');if(on.length)b.push('what you wear ('+on.join(', ')+')');
+  $('#carry').hidden=!b.length;$('#carry').textContent='You are bringing '+b.join(' and ')+'.';
+}
+$('#wear').addEventListener('change',carry);
+
+/* ---------- the Daily Pause ---------- */
+const PAUSE=[['Stop',1,'Same place, same hour, phone away. Say inwardly: I am here.'],['Listen',3,'Move through the body from feet to head. What is it telling me today?'],['Observe',3,'Look back on the last day like a kind witness. What did I do differently?'],['Journal',5,'Write without editing. What wants to be said?'],['Meditate',6,'Return to the breath, or to one image that stayed. Let it speak, or let it be silent.'],['Cultivate',2,'Choose today’s small act, and name three things you are grateful for.']];
+$('#steps').innerHTML=PAUSE.map((s,i)=>`<button type="button" id="s${i}" style="--m:${s[1]+1}">${s[0]}</button>`).join('');
+const step=i=>{[...$('#steps').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));const m=PAUSE[i][1];$('#step').textContent=`${WORDS[m-1][0].toUpperCase()+WORDS[m-1].slice(1)} minute${m>1?'s':''}. ${PAUSE[i][2]}`};
+$('#steps').addEventListener('click',e=>{const b=e.target.closest('button');if(b)step([...b.parentNode.children].indexOf(b))});step(0);
+
+/* ---------- the Oracle: live when the server has a key, otherwise written answers ---------- */
+const HELP='If you may be in danger or are thinking of harming yourself, please call emergency services now. In the UAE that is 999, or 998 for an ambulance. Stay with someone you trust. I am an AI and I cannot keep you safe, but a person can.';
+const KNOW=[
+ [/price|cost|much|pay|aed/i,'What does it cost?','The full Quest is AED 110,000, over about nine months. It starts with a free thirty-minute conversation, and payment only comes after that.'],
+ [/start|begin|first|how do i/i,'How do I begin?','With a conversation. Request a Key at the end of this page, say what brings you, and Victor will read it. At the first gate you write your why, and spend seven quiet mornings before your phone wakes up.'],
+ [/sleep|night|awake|tired|rest/i,'I sleep badly. Can this help me?','I cannot promise a result, and lasting sleep trouble belongs with a physician. On the Quest, sleep is one of the first things we look at, with two weeks of data from a ring or watch at gate two. Tonight, try ten slow breaths, in for four and out for six.'],
+ [/alcohol|drink|wine|party/i,'Do I have to stop drinking?','For thirty days, at gate four. Not as punishment, as an experiment in clarity. If you drink heavily every day, do not stop suddenly. Speak with a physician first.'],
+ [/tenth|sealed|behind|ten\b/i,'What is behind the tenth gate?','That is for the Council to tell you, not me. They explain everything at gate nine, and nothing goes further without a last medical screening and your informed consent.'],
+ [/data|oura|whoop|apple|garmin|privacy|private/i,'What happens to my data?','You choose what you share, and only the people who walk with you see it. You can stop sharing at any time.']];
+const ASKS=[1,2,3,4];
+$('#asks').innerHTML=ASKS.map(i=>`<button type="button" data-q="${i}">${KNOW[i][1]}</button>`).join('');
+let sample=null,busy=false;const past=[];
+fetch('/api/concierge').then(r=>r.json()).then(j=>{sample=j.live}).catch(()=>{});
+
+const line=(c,t)=>{const e=document.createElement('p');e.className=c;e.textContent=t;$('#log').append(e);$('#log').scrollTop=1e6;return e};
+const written=q=>{const h=KNOW.find(k=>k[1]===q)||KNOW.find(k=>k[0].test(q));return h?h[2]:'I do not have a written answer for that here. Victor will, in a free thirty-minute conversation. You can request one at the end of this page.'};
+function talk(open){$('#talk').hidden=!open;$('#ask-pill').setAttribute('aria-expanded',open);$('#ask-pill').classList.toggle('off',open);if(open){if(!$('#log').children.length)line('or',sample?'I am here, at any hour. What would you like to know?':'My living voice opens soon. For now I hold a few written answers. What would you like to know?');$('#q').focus({preventScroll:true})}else $('#ask-pill').focus({preventScroll:true})}
+async function ask(q){
+  q=q.trim();if(!q||busy)return;line('me',q);past.push({role:'user',content:q});
+  if(/suicid|kill myself|end my life|hurt myself|harm myself|want to die|me tuer|en finir/i.test(q)){past.push({role:'assistant',content:HELP});return line('or',HELP)}
+  let out=line('or','…'),text='';busy=true;
+  try{
+    if(!sample)throw 0;
+    const h=past.slice(-8);while(h[0].role!=='user')h.shift();
+    const r=await fetch('/api/concierge',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:h})});if(!r.ok)throw 0;
+    const d=new TextDecoder(),rd=r.body.getReader();for(let c;!(c=await rd.read()).done;){text+=d.decode(c.value,{stream:true});out.textContent=text;$('#log').scrollTop=1e6}
+    text=text.trim();if(!text)throw 0;
+  }catch(e){text=written(q)}
+  out.textContent=text;past.push({role:'assistant',content:text});busy=false;$('#log').scrollTop=1e6;
+}
+$('#ask-pill').addEventListener('click',()=>talk(true));$('#shut').addEventListener('click',()=>talk(false));
+$('#talk').addEventListener('keydown',e=>{if(e.key==='Escape')talk(false)});
+$('#say').addEventListener('submit',e=>{e.preventDefault();if(busy)return;const q=$('#q').value;$('#q').value='';ask(q)});
+$('#asks').addEventListener('click',e=>{const b=e.target.closest('button');if(b){talk(true);ask(KNOW[b.dataset.q][1])}});
+
+/* ---------- a personal Key: a link ending in #key-laila greets that person at the door ---------- */
+const own=/^#key-([a-z]+(?:-[a-z]+)*)$/i.exec(location.hash);
+if(own){const n=own[1].split('-').map(w=>w[0].toUpperCase()+w.slice(1).toLowerCase()).join(' ');$('#greet').textContent=`${n}, someone has left this door open for you.`;$('#who').value=n}
+
+/* ---------- request form ---------- */
 const friendRow=()=>{$('#friend-row').hidden=$('#from').value!=='friend'};
 $('#from').addEventListener('change',friendRow);
+document.querySelector('[data-from]').addEventListener('click',()=>{$('#from').value='friend';friendRow()});
+document.querySelector('[data-want]').addEventListener('click',()=>{$('#want-call').checked=true;$('#ask').dispatchEvent(new Event('change'))});
 $('#ask').addEventListener('change',()=>{$('#send').textContent=$('#want-call').checked?'Book a conversation':'Request a Key'});
 $('#ask').addEventListener('submit',async e=>{
   e.preventDefault();const f=e.target,v=id=>$(id).value.trim(),b=$('#send');if(b.disabled)return;
@@ -429,14 +691,13 @@ $('#ask').addEventListener('submit',async e=>{
   try{
     if(!v('#site')){
       const r=await fetch('https://klliblkipgeotxnyohjb.supabase.co/rest/v1/requests',{method:'POST',headers:{apikey:'sb_publishable_d7-2goa_k2dIkNQrzuQEbQ_LS4DR0Ed','content-type':'application/json',prefer:'return=minimal'},
-        body:JSON.stringify({want:$('#want-call').checked?'Book a conversation':'Request a Key',name:v('#who'),contact:v('#reach'),heard_from:$('#from').value,friend:$('#from').value==='friend'?v('#friend')||null:null,why:v('#seek')})});
+        body:JSON.stringify({want:$('#want-call').checked?'Book a conversation':'Request a Key',name:v('#who'),contact:v('#reach'),heard_from:$('#from').value,friend:$('#from').value==='friend'?v('#friend')||null:null,why:v('#seek'),brings:$('#carry').hidden?null:$('#carry').textContent})});
       if(!r.ok)throw new Error(r.status);
     }
     $('#done').textContent=`Thank you, ${v('#who').split(/\s+/)[0]}. Your request has reached the door. Victor will read it.`;$('#done').hidden=false;f.hidden=true;$('#done').focus({preventScroll:true});glowBoost=1;bell(3);
   }catch(x){$('#note').textContent='Your request did not go through. Nothing is lost, please try again in a moment.';b.disabled=false}
 });
-const own=/^#key-([a-z]+(?:-[a-z]+)*)$/i.exec(location.hash);
-if(own){const n=own[1].split('-').map(w=>w[0].toUpperCase()+w.slice(1).toLowerCase()).join(' ');$('#greet').textContent=`${n}, someone has left this door open for you.`;$('#who').value=n}
+
 let glowBoost=0;
 
 /* ================= the world ================= */
@@ -762,7 +1023,7 @@ function frame(n){
   const dt=Math.min((n-last)/1000,.1);last=n;
   readScroll();if(Math.abs(target-p)>1.4){p=target;if(!calm&&wo)$('#stage').animate([{opacity:0},{opacity:1}],{duration:1400,easing:'ease-out'})}p=calm?target:lerp(p,target,1-Math.exp(-dt*4.5));if(Math.abs(p-target)<1e-5)p=target;fadeCopy();
   if(!wo)return;
-  
+  const c=$('#plain').getBoundingClientRect();if(c.top<=0&&c.bottom>=innerHeight){p=target;return} // nothing of the scene is showing
   // keep it fluid: drop resolution if the machine is struggling
   if(dt>0){slow+=dt;if(++cnt===40){if(slow/40>.026)wo.slower();slow=cnt=0}}
   wo.render(p,calm?0:n/1000);

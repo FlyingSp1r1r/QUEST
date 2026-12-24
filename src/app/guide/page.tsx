@@ -8,7 +8,7 @@ import { LEVELS } from "@/content/quest";
 
 type Row = { profile: Profile; state: QuestState; last: string | null };
 
-type Request = { id: string; created_at: string; want: string; name: string; contact: string; heard_from: string; friend: string | null; why: string };
+type Request = { id: string; created_at: string; want: string; name: string; contact: string; heard_from: string; friend: string | null; why: string; brings: string | null };
 
 export default function Guide() {
   const [requests, setRequests] = useState<Request[]>([]);
@@ -28,7 +28,7 @@ export default function Guide() {
       sb.from("quest_completions").select("user_id,quest_id,reflection,completed_at"),
       sb.from("level_seals").select("user_id,level,sealed_at"),
       sb.from("attunement_checkins").select("user_id,day,physical,emotional,mental,spiritual").order("day"),
-      sb.from("requests").select("id,created_at,want,name,contact,heard_from,friend,why").is("answered_at", null).order("created_at"),
+      sb.from("requests").select("id,created_at,want,name,contact,heard_from,friend,why,brings").is("answered_at", null).order("created_at"),
     ]);
     setRequests(r.data ?? []);
     setRows((p.data ?? []).map((profile: Profile) => {
@@ -105,6 +105,7 @@ export default function Guide() {
                 <p className="font-serif text-2xl">{q.name}</p>
                 <p className="text-sm text-mist">{q.contact} · {q.heard_from === "friend" ? `Friend: ${q.friend ?? "not named"}` : q.heard_from === "met" ? "Has met Victor" : "Found the site alone"}</p>
                 <p className="whitespace-pre-wrap">{q.why}</p>
+                {q.brings && <p className="text-sm text-mist">{q.brings}</p>}
                 <button onClick={() => answered(q.id)} className="btn-gold py-1.5">Mark as answered</button>
               </div>
             ))}

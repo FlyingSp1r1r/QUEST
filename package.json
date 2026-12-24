@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "build:door": "node scripts/build-door.mjs"
+    "build:site": "node scripts/build-site.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.23.0",
