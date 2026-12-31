@@ -61,6 +61,7 @@ h1 span:first-child{text-align:right}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 34px;border-radius:99px;background:var(--gold);color:var(--night);font-weight:500;text-decoration:none;transition:background .3s,transform .3s}
 .btn:hover{background:var(--goldsoft)}.btn:active{transform:scale(.97)}
 .alt{display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px}
+.enter #greet{font:400 clamp(25px,2.3vw,34px)/1.2 var(--serif);color:var(--ivory)}
 .enter{isolation:isolate}.enter::before{content:"";position:absolute;inset:-34px 0 -60px;background:radial-gradient(ellipse 330px 56% at 50% 52%,#0a0b10e8 35%,transparent);z-index:-1}
 .quiet{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--soft);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:6px;text-shadow:0 0 10px #0a0b10}
 .quiet:hover{color:var(--ivory)}
@@ -268,7 +269,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 <section class="film" id="threshold"><div class="pin">
   <h1><span>Know</span> <span>thyself</span></h1>
   <div class="enter">
-    <p id="greet">Carved at the temple of Delphi, where the seekers came in.</p>
+    <p id="greet">Unlock your full potential.</p>
     <button class="btn" id="enter">Enter</button>
     <div class="alt"><button class="quiet" id="silent">Enter in silence</button><a class="quiet" href="#plain">Skip to the details</a></div>
   </div>
@@ -298,13 +299,14 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 <section class="film" id="answer"><div class="pin"><div class="copy">
   <h2>Who is looking back?</h2>
   <p class="big">That is the only question the Quest asks. Everything else is how you get to the answer.</p>
+  <p>“Know thyself” was carved at the temple of Delphi, where the seekers came in.</p>
 </div></div></section>
 
 <div id="plain">
 <section class="band" id="start">
-  <h2>Here it is, in plain words.</h2>
+  <h2>Unlock your full potential.</h2>
   <div class="lead">
-    <p>The Quest is a guided preparation programme for people who have built a full life and feel there is more to it. You move through ten gates. At each one there is real work to do, and a person who knows you decides with you when you are ready for the next.</p>
+    <p>It is already in you. The Quest is a guided preparation programme for people who have built a full life and feel there is more to it. You move through ten gates. At each one there is real work to do, and a person who knows you decides with you when you are ready for the next.</p>
     <p>It works on four levels at once: the body, the emotions, the mind and the spirit. Part of it happens with people, in person or by call. Part of it happens alone, every day, with the Quest app in your pocket.</p>
   </div>
   <div class="ways">
@@ -420,6 +422,8 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   </div>
 </section>
 
+<section class="call"><p>You were never meant to live small.</p><a class="btn" href="#request">Unlock your full potential</a></section>
+
 <section id="price"><div class="band">
   <h2>What it costs</h2>
   <div id="offers">
@@ -439,6 +443,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   <h2>Questions people ask first</h2>
   <div class="qa">
     <details open><summary>What is behind the tenth gate?</summary><p>We do not describe it here. At gate nine you meet the Council and everything is explained to you. There is a last medical screening, and nothing goes further without your informed consent. You are free to stop there.</p></details>
+    <details><summary>What do you mean by limitless?</summary><p>That you stop living inside limits you never chose: old fears, old habits, old stories about who you are. We cannot promise you a result. We can promise you a clear path, and someone beside you while you walk it.</p></details>
     <details><summary>How long does it take?</summary><p>About nine months for the whole path. Nobody is hurried, so your own time may be longer.</p></details>
     <details><summary>Is this medical treatment?</summary><p>No. The Quest is a preparation programme and does not replace medical care. Physicians and therapists are part of it so that it is done safely.</p></details>
     <details><summary>What if the physician says I am not ready?</summary><p>The medical screening has three answers: green, amber, or not now. With amber or not now, you look after that first, and the gate waits for you.</p></details>
@@ -463,7 +468,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 </div></div></section>
 
 <section class="film long" id="vessel"><div class="pin"><div class="copy">
-  <h2>What is left can hold the light.</h2>
+  <h2>What is left is limitless.</h2>
   <ol class="gates">
     <li><svg viewBox="0 0 22 30" aria-hidden="true"><path d="M2 29V11a9 9 0 0 1 18 0v18Z"/></svg><div><strong>The Breath</strong><span>Stay present when intensity rises.</span></div></li>
     <li><svg viewBox="0 0 22 30" aria-hidden="true"><path d="M2 29V11a9 9 0 0 1 18 0v18Z"/></svg><div><strong>The Strength</strong><span>Hold more without breaking.</span></div></li>
@@ -649,6 +654,7 @@ You are an AI, and say so if asked. You are not a doctor or a therapist: no diag
 Never say or guess what is behind the tenth gate, and do not discuss ceremonies or substances used in them: the Council explains it at gate nine, before a last medical screening and informed consent. Never mention discounts or codes. You cannot book, send or change anything from this page.
 FACTS
 A guided preparation programme of about nine months, ten gates, with physicians, therapists and one Master Guide, Victor, who reads every request, holds the first conversation and walks with each person throughout. If asked about Victor beyond this, say Victor will gladly answer in the first conversation. It does not replace medical care.
+Unlocking your full potential, or being limitless, means no longer living inside limits you never chose: old fears, habits and stories. It is never a promise of a result, a cure or a superhuman ability.
 ${TEN.map((g,i)=>`Gate ${i+1}, ${g[1]} (${g[0]}): ${g[2]} ${g[4].map(t=>t.join(': ')).join(' ')} Opened by ${g[3]}.`).join('\n')}
 Ninety days of integration: Landing (days 0-3), Listening (days 4-21), Cultivating (weeks 4-8), Embodying (months 2-3). Conversations at 48 hours, one week, one month, three months. Circles at two weeks and two months. A twenty-minute Daily Pause: stop, listen, observe, journal, meditate, cultivate.
 Prices: the Quest AED 110,000 (about USD 30,000). Proposed, not final: the Mirror AED 18,500 for six weeks, the Private Quest from AED 240,000, the Circle AED 18,000 a year for those who completed the Quest. Payment only after the free conversation.

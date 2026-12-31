@@ -21,11 +21,11 @@ const cut = (from, to, b = "") => {
   return out;
 };
 
-cut('<meta name="claude:search"', '<meta name="viewport"', `<meta name="description" content="Know thyself. A private journey through ten gates, crossed one at a time, with a Master Guide beside you.">
+cut('<meta name="claude:search"', '<meta name="viewport"', `<meta name="description" content="Know thyself. Unlock your full potential. A private journey through ten gates, crossed one at a time, with a Master Guide beside you.">
 <link rel="canonical" href="https://onesacredquest.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The Quest">
-<meta property="og:description" content="The only way out is in.">
+<meta property="og:description" content="Unlock your full potential. The only way out is in.">
 <meta property="og:url" content="https://onesacredquest.com/">
 <meta property="og:image" content="https://onesacredquest.com/home/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
